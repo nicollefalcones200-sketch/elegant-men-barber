@@ -1,0 +1,4939 @@
+{
+ "generado_en": "2026-12-12 15:05:29",
+ "segundos": 20.0,
+ "huella": "7621-7621",
+ "fecha_referencia": "2026-12-10",
+ "resumen": {
+  "clientes_total": 600,
+  "clientes_con_historial": 575,
+  "clientes_sin_atenciones": 25,
+  "atenciones": 7009,
+  "ingresos_total": 44052.5,
+  "ticket_promedio": 6.29
+ },
+ "etl": {
+  "n_filas": 575,
+  "variables": [
+   {
+    "variable": "n_visitas",
+    "etiqueta": "Número de visitas",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 35,
+    "outliers_iqr30": 11,
+    "media": 12.19,
+    "desv": 13.22,
+    "min": 1.0,
+    "mediana": 8.0,
+    "max": 92.0,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "recencia_dias",
+    "etiqueta": "Días desde la última visita",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 57,
+    "outliers_iqr30": 0,
+    "media": 131.89,
+    "desv": 192.74,
+    "min": 0.0,
+    "mediana": 28.0,
+    "max": 699.0,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "monto_total",
+    "etiqueta": "Gasto total ($)",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 35,
+    "outliers_iqr30": 13,
+    "media": 76.61,
+    "desv": 87.67,
+    "min": 3.0,
+    "mediana": 47.0,
+    "max": 608.5,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "ticket_prom",
+    "etiqueta": "Ticket promedio ($)",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 6,
+    "outliers_iqr30": 0,
+    "media": 6.27,
+    "desv": 1.67,
+    "min": 3.0,
+    "mediana": 6.36,
+    "max": 12.0,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "intervalo_prom",
+    "etiqueta": "Intervalo medio entre visitas (días)",
+    "nulos": 77,
+    "pct_nulos": 13.4,
+    "outliers_iqr15": 31,
+    "outliers_iqr30": 4,
+    "media": 38.59,
+    "desv": 24.51,
+    "min": 6.61,
+    "mediana": 32.94,
+    "max": 190.0,
+    "tratamiento": "Imputación mediana; recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "intervalo_std",
+    "etiqueta": "Variabilidad del intervalo",
+    "nulos": 123,
+    "pct_nulos": 21.4,
+    "outliers_iqr15": 28,
+    "outliers_iqr30": 7,
+    "media": 13.82,
+    "desv": 10.45,
+    "min": 1.92,
+    "mediana": 10.71,
+    "max": 79.9,
+    "tratamiento": "Imputación mediana; recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "antiguedad_dias",
+    "etiqueta": "Antigüedad del cliente (días)",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 0,
+    "outliers_iqr30": 0,
+    "media": 419.92,
+    "desv": 195.89,
+    "min": 53.0,
+    "mediana": 440.0,
+    "max": 708.0,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "visitas_90d",
+    "etiqueta": "Visitas en últimos 90 días",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 23,
+    "outliers_iqr30": 1,
+    "media": 2.27,
+    "desv": 2.44,
+    "min": 0.0,
+    "mediana": 2.0,
+    "max": 14.0,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "servicios_distintos",
+    "etiqueta": "Servicios distintos usados",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 57,
+    "outliers_iqr30": 7,
+    "media": 2.68,
+    "desv": 1.36,
+    "min": 1.0,
+    "mediana": 2.0,
+    "max": 8.0,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "frecuencia_mensual",
+    "etiqueta": "Visitas por mes",
+    "nulos": 0,
+    "pct_nulos": 0.0,
+    "outliers_iqr15": 29,
+    "outliers_iqr30": 5,
+    "media": 0.91,
+    "desv": 0.79,
+    "min": 0.04,
+    "mediana": 0.75,
+    "max": 4.59,
+    "tratamiento": "recorte IQR×3; StandardScaler"
+   },
+   {
+    "variable": "atraso_relativo",
+    "etiqueta": "Atraso vs. su ritmo habitual",
+    "nulos": 77,
+    "pct_nulos": 13.4,
+    "outliers_iqr15": 94,
+    "outliers_iqr30": 74,
+    "media": 2.78,
+    "desv": 5.86,
+    "min": 0.0,
+    "mediana": 0.68,
+    "max": 51.0,
+    "tratamiento": "Imputación mediana; recorte IQR×3; StandardScaler"
+   }
+  ],
+  "pasos": [
+   "Extracción desde MySQL (clientes, atenciones, servicios) y construcción de variables por cliente (RFM + hábitos).",
+   "Nulos: intervalo_prom/intervalo_std/atraso_relativo faltan en clientes con 0-1 intervalos -> imputación por mediana (ajustada solo con train) + bandera sin_intervalo.",
+   "Outliers: detección por IQR (1.5×) y recorte (winsorización) con fences externos (3×) aprendidos solo con train.",
+   "Codificación: One-Hot para servicio_fav y barbero_fav (categorías nominales, sin orden).",
+   "Escalado: StandardScaler en K-Means y Regresión Logística (basados en distancias/gradiente); en Árbol y Random Forest el escalado es innecesario (invariantes a la escala).",
+   "Sin fuga de datos: las características usan solo atenciones <= fecha de corte; la etiqueta usa solo los 60 días posteriores; imputador/recortador/escalador se ajustan dentro de cada fold."
+  ],
+  "categoricas": {
+   "servicio_fav": [
+    "Afeitado clásico",
+    "Arreglo de barba",
+    "Combo premium",
+    "Corte + barba",
+    "Corte + lavado",
+    "Corte clásico",
+    "Corte con diseño",
+    "Corte infantil",
+    "Degradado (fade)",
+    "Lavado de cabello",
+    "Pigmentación de barba",
+    "Taper fade"
+   ],
+   "barbero_fav": [
+    "Andrés Zambrano",
+    "Carlos Andrade",
+    "Javier Mendoza",
+    "Miguel Vera"
+   ]
+  }
+ },
+ "segmentacion": {
+  "k": 4,
+  "silueta": 0.4471,
+  "davies_bouldin": 0.7429,
+  "calinski_harabasz": 556.7,
+  "variables": [
+   "recencia_dias",
+   "n_visitas",
+   "monto_total",
+   "intervalo_prom"
+  ],
+  "barrido_k": [
+   {
+    "k": 2,
+    "inercia": 1370.9,
+    "silueta": 0.3772,
+    "davies_bouldin": 0.9644,
+    "calinski_harabasz": 388.3
+   },
+   {
+    "k": 3,
+    "inercia": 919.5,
+    "silueta": 0.398,
+    "davies_bouldin": 0.9027,
+    "calinski_harabasz": 429.4
+   },
+   {
+    "k": 4,
+    "inercia": 586.0,
+    "silueta": 0.4471,
+    "davies_bouldin": 0.7429,
+    "calinski_harabasz": 556.7
+   },
+   {
+    "k": 5,
+    "inercia": 431.5,
+    "silueta": 0.4055,
+    "davies_bouldin": 0.7718,
+    "calinski_harabasz": 617.0
+   },
+   {
+    "k": 6,
+    "inercia": 363.2,
+    "silueta": 0.3808,
+    "davies_bouldin": 0.8383,
+    "calinski_harabasz": 606.8
+   },
+   {
+    "k": 7,
+    "inercia": 307.7,
+    "silueta": 0.3794,
+    "davies_bouldin": 0.8392,
+    "calinski_harabasz": 613.0
+   },
+   {
+    "k": 8,
+    "inercia": 265.3,
+    "silueta": 0.389,
+    "davies_bouldin": 0.8417,
+    "calinski_harabasz": 621.1
+   }
+  ],
+  "segmentos": [
+   {
+    "nombre": "Leales VIP",
+    "clientes": 75,
+    "pct_clientes": 13.0,
+    "recencia_dias": 7.9,
+    "n_visitas": 39.2,
+    "monto_total": 251.29,
+    "intervalo_prom": 15.5,
+    "pct_ingresos": 42.8,
+    "silueta": 0.434,
+    "recomendacion": "Programa de fidelidad y beneficios exclusivos; cuidar la experiencia."
+   },
+   {
+    "nombre": "Regulares",
+    "clientes": 279,
+    "pct_clientes": 48.5,
+    "recencia_dias": 41.1,
+    "n_visitas": 11.7,
+    "monto_total": 72.61,
+    "intervalo_prom": 30.9,
+    "pct_ingresos": 46.0,
+    "silueta": 0.434,
+    "recomendacion": "Mantener ritmo: recordatorio de próxima cita y venta cruzada de servicios."
+   },
+   {
+    "nombre": "En riesgo",
+    "clientes": 101,
+    "pct_clientes": 17.6,
+    "recencia_dias": 93.5,
+    "n_visitas": 4.7,
+    "monto_total": 28.69,
+    "intervalo_prom": 77.9,
+    "pct_ingresos": 6.6,
+    "silueta": 0.438,
+    "recomendacion": "Contactar por WhatsApp con promoción de regreso antes de que se pierdan."
+   },
+   {
+    "nombre": "Perdidos",
+    "clientes": 120,
+    "pct_clientes": 20.9,
+    "recencia_dias": 452.8,
+    "n_visitas": 2.8,
+    "monto_total": 17.08,
+    "intervalo_prom": 35.2,
+    "pct_ingresos": 4.7,
+    "silueta": 0.494,
+    "recomendacion": "Campaña de reactivación puntual (descuento fuerte); bajo costo de intento."
+   }
+  ],
+  "puntos": [
+   {
+    "x": 2.663,
+    "y": 0.132,
+    "s": "Leales VIP",
+    "id": 1,
+    "c": "Gabriel Quijije"
+   },
+   {
+    "x": -1.797,
+    "y": 2.364,
+    "s": "Perdidos",
+    "id": 2,
+    "c": "Miguel Muñoz"
+   },
+   {
+    "x": 0.372,
+    "y": -0.814,
+    "s": "Regulares",
+    "id": 3,
+    "c": "Marco Álava"
+   },
+   {
+    "x": 1.093,
+    "y": -0.671,
+    "s": "Regulares",
+    "id": 4,
+    "c": "Luis Mendoza"
+   },
+   {
+    "x": -2.994,
+    "y": -0.294,
+    "s": "En riesgo",
+    "id": 5,
+    "c": "Jorge Cárdenas"
+   },
+   {
+    "x": 4.18,
+    "y": 0.161,
+    "s": "Leales VIP",
+    "id": 6,
+    "c": "Mateo Ponce"
+   },
+   {
+    "x": -2.032,
+    "y": 2.354,
+    "s": "Perdidos",
+    "id": 7,
+    "c": "Miguel Castro"
+   },
+   {
+    "x": -1.799,
+    "y": 1.97,
+    "s": "Perdidos",
+    "id": 8,
+    "c": "Francisco Molina"
+   },
+   {
+    "x": -2.009,
+    "y": 2.354,
+    "s": "Perdidos",
+    "id": 9,
+    "c": "Esteban Reyes"
+   },
+   {
+    "x": 2.858,
+    "y": -0.109,
+    "s": "Leales VIP",
+    "id": 10,
+    "c": "José Villamar"
+   },
+   {
+    "x": 0.816,
+    "y": -0.666,
+    "s": "Regulares",
+    "id": 11,
+    "c": "Bryan Zamora"
+   },
+   {
+    "x": -0.838,
+    "y": 1.601,
+    "s": "Perdidos",
+    "id": 12,
+    "c": "Andrés López"
+   },
+   {
+    "x": 3.936,
+    "y": 0.279,
+    "s": "Leales VIP",
+    "id": 13,
+    "c": "José Cevallos"
+   },
+   {
+    "x": -1.943,
+    "y": 1.897,
+    "s": "Perdidos",
+    "id": 14,
+    "c": "David Cárdenas"
+   },
+   {
+    "x": -0.293,
+    "y": 0.695,
+    "s": "Perdidos",
+    "id": 15,
+    "c": "Esteban Cedeño"
+   },
+   {
+    "x": 3.725,
+    "y": 0.037,
+    "s": "Leales VIP",
+    "id": 16,
+    "c": "Adrián Zambrano"
+   },
+   {
+    "x": 2.488,
+    "y": 0.138,
+    "s": "Leales VIP",
+    "id": 17,
+    "c": "Gabriel Salazar"
+   },
+   {
+    "x": 4.002,
+    "y": 0.23,
+    "s": "Leales VIP",
+    "id": 18,
+    "c": "Daniel Barreiro"
+   },
+   {
+    "x": 3.461,
+    "y": 0.123,
+    "s": "Leales VIP",
+    "id": 19,
+    "c": "Henry Quijije"
+   },
+   {
+    "x": -1.167,
+    "y": 2.376,
+    "s": "Perdidos",
+    "id": 20,
+    "c": "Nicolás Pazmiño"
+   },
+   {
+    "x": -1.746,
+    "y": 1.3,
+    "s": "Perdidos",
+    "id": 21,
+    "c": "Cristian Zambrano"
+   },
+   {
+    "x": -2.027,
+    "y": 2.342,
+    "s": "Perdidos",
+    "id": 22,
+    "c": "Andrés Pérez"
+   },
+   {
+    "x": 2.514,
+    "y": 0.102,
+    "s": "Leales VIP",
+    "id": 23,
+    "c": "Wilson Tuárez"
+   },
+   {
+    "x": 2.405,
+    "y": 0.027,
+    "s": "Leales VIP",
+    "id": 25,
+    "c": "Wilson Santana"
+   },
+   {
+    "x": 0.826,
+    "y": -0.25,
+    "s": "Regulares",
+    "id": 26,
+    "c": "Carlos López"
+   },
+   {
+    "x": -1.959,
+    "y": 2.331,
+    "s": "Perdidos",
+    "id": 27,
+    "c": "Fernando Pazmiño"
+   },
+   {
+    "x": 3.445,
+    "y": 0.223,
+    "s": "Leales VIP",
+    "id": 28,
+    "c": "Carlos Mieles"
+   },
+   {
+    "x": -1.96,
+    "y": 1.974,
+    "s": "Perdidos",
+    "id": 29,
+    "c": "Washington Zevallos"
+   },
+   {
+    "x": -2.537,
+    "y": -0.053,
+    "s": "En riesgo",
+    "id": 30,
+    "c": "Manuel Zamora"
+   },
+   {
+    "x": -2.006,
+    "y": 2.33,
+    "s": "Perdidos",
+    "id": 31,
+    "c": "Marco Villamar"
+   },
+   {
+    "x": -2.012,
+    "y": 2.326,
+    "s": "Perdidos",
+    "id": 32,
+    "c": "Pablo Zevallos"
+   },
+   {
+    "x": -0.841,
+    "y": 1.693,
+    "s": "Perdidos",
+    "id": 33,
+    "c": "Manuel Cedeño"
+   },
+   {
+    "x": -0.338,
+    "y": -1.249,
+    "s": "En riesgo",
+    "id": 34,
+    "c": "Cristian Reyes"
+   },
+   {
+    "x": 0.747,
+    "y": -0.331,
+    "s": "Regulares",
+    "id": 35,
+    "c": "Luis Rivas"
+   },
+   {
+    "x": -1.354,
+    "y": 2.024,
+    "s": "Perdidos",
+    "id": 36,
+    "c": "Andrés Cárdenas"
+   },
+   {
+    "x": 1.216,
+    "y": -0.467,
+    "s": "Regulares",
+    "id": 37,
+    "c": "Daniel Tuárez"
+   },
+   {
+    "x": -1.989,
+    "y": 2.303,
+    "s": "Perdidos",
+    "id": 38,
+    "c": "Anthony Molina"
+   },
+   {
+    "x": -1.952,
+    "y": 2.315,
+    "s": "Perdidos",
+    "id": 39,
+    "c": "Washington Quijije"
+   },
+   {
+    "x": 5.016,
+    "y": 0.366,
+    "s": "Leales VIP",
+    "id": 40,
+    "c": "Ricardo Zambrano"
+   },
+   {
+    "x": 2.648,
+    "y": 0.052,
+    "s": "Leales VIP",
+    "id": 41,
+    "c": "Pedro Cedeño"
+   },
+   {
+    "x": -1.416,
+    "y": 1.58,
+    "s": "Perdidos",
+    "id": 42,
+    "c": "Emilio Mendoza"
+   },
+   {
+    "x": 4.67,
+    "y": 0.342,
+    "s": "Leales VIP",
+    "id": 43,
+    "c": "Andrés Álava"
+   },
+   {
+    "x": 5.051,
+    "y": 0.494,
+    "s": "Leales VIP",
+    "id": 44,
+    "c": "Esteban Cárdenas"
+   },
+   {
+    "x": 1.201,
+    "y": -0.194,
+    "s": "Regulares",
+    "id": 45,
+    "c": "Diego Palma"
+   },
+   {
+    "x": 1.934,
+    "y": 0.002,
+    "s": "Leales VIP",
+    "id": 46,
+    "c": "Alejandro Burgos"
+   },
+   {
+    "x": 0.725,
+    "y": -0.359,
+    "s": "Regulares",
+    "id": 47,
+    "c": "Roberto Cabrera"
+   },
+   {
+    "x": 2.719,
+    "y": 0.017,
+    "s": "Leales VIP",
+    "id": 48,
+    "c": "Ricardo Delgado"
+   },
+   {
+    "x": 2.381,
+    "y": 0.078,
+    "s": "Leales VIP",
+    "id": 49,
+    "c": "Emilio Zevallos"
+   },
+   {
+    "x": -1.422,
+    "y": -1.469,
+    "s": "En riesgo",
+    "id": 50,
+    "c": "Bryan Rivas"
+   },
+   {
+    "x": -0.682,
+    "y": 1.181,
+    "s": "Perdidos",
+    "id": 51,
+    "c": "Andrés Párraga"
+   },
+   {
+    "x": -1.966,
+    "y": 2.287,
+    "s": "Perdidos",
+    "id": 52,
+    "c": "Ricardo Cedeño"
+   },
+   {
+    "x": -0.564,
+    "y": -1.524,
+    "s": "En riesgo",
+    "id": 53,
+    "c": "Javier Alcívar"
+   },
+   {
+    "x": 0.321,
+    "y": -0.864,
+    "s": "Regulares",
+    "id": 54,
+    "c": "Andrés Barreiro"
+   },
+   {
+    "x": -0.006,
+    "y": -0.034,
+    "s": "Regulares",
+    "id": 55,
+    "c": "Steven Cedeño"
+   },
+   {
+    "x": -1.983,
+    "y": 2.256,
+    "s": "Perdidos",
+    "id": 56,
+    "c": "Washington Barreiro"
+   },
+   {
+    "x": 0.572,
+    "y": -0.363,
+    "s": "Regulares",
+    "id": 57,
+    "c": "Fernando Cabrera"
+   },
+   {
+    "x": -0.026,
+    "y": 1.608,
+    "s": "Perdidos",
+    "id": 58,
+    "c": "Washington Chávez"
+   },
+   {
+    "x": -0.182,
+    "y": -1.194,
+    "s": "En riesgo",
+    "id": 59,
+    "c": "Steven Bravo"
+   },
+   {
+    "x": -2.222,
+    "y": -0.363,
+    "s": "En riesgo",
+    "id": 60,
+    "c": "Francisco Solórzano"
+   },
+   {
+    "x": 0.641,
+    "y": -0.533,
+    "s": "Regulares",
+    "id": 61,
+    "c": "Byron Mieles"
+   },
+   {
+    "x": 0.546,
+    "y": -0.349,
+    "s": "Regulares",
+    "id": 62,
+    "c": "Javier Molina"
+   },
+   {
+    "x": -0.999,
+    "y": 1.44,
+    "s": "Perdidos",
+    "id": 63,
+    "c": "Henry Rodríguez"
+   },
+   {
+    "x": -1.822,
+    "y": 1.681,
+    "s": "Perdidos",
+    "id": 65,
+    "c": "Pedro Ponce"
+   },
+   {
+    "x": -1.524,
+    "y": 1.613,
+    "s": "Perdidos",
+    "id": 66,
+    "c": "Nicolás Quijije"
+   },
+   {
+    "x": 1.704,
+    "y": -0.243,
+    "s": "Leales VIP",
+    "id": 67,
+    "c": "Daniel Cabrera"
+   },
+   {
+    "x": -1.635,
+    "y": 1.302,
+    "s": "Perdidos",
+    "id": 68,
+    "c": "Fernando Muñoz"
+   },
+   {
+    "x": -1.004,
+    "y": -1.317,
+    "s": "En riesgo",
+    "id": 69,
+    "c": "Emilio García"
+   },
+   {
+    "x": 1.077,
+    "y": 0.862,
+    "s": "Regulares",
+    "id": 70,
+    "c": "Ricardo Ponce"
+   },
+   {
+    "x": 5.012,
+    "y": 0.422,
+    "s": "Leales VIP",
+    "id": 71,
+    "c": "David Zambrano"
+   },
+   {
+    "x": 3.745,
+    "y": 0.17,
+    "s": "Leales VIP",
+    "id": 72,
+    "c": "Wilson Vera"
+   },
+   {
+    "x": -1.968,
+    "y": 2.232,
+    "s": "Perdidos",
+    "id": 73,
+    "c": "Diego Loor"
+   },
+   {
+    "x": -1.978,
+    "y": 2.22,
+    "s": "Perdidos",
+    "id": 74,
+    "c": "Eduardo Rivas"
+   },
+   {
+    "x": -0.086,
+    "y": -1.002,
+    "s": "Regulares",
+    "id": 75,
+    "c": "Gabriel Zambrano"
+   },
+   {
+    "x": 1.029,
+    "y": -0.397,
+    "s": "Regulares",
+    "id": 76,
+    "c": "Kevin Navarrete"
+   },
+   {
+    "x": 2.782,
+    "y": 0.068,
+    "s": "Leales VIP",
+    "id": 77,
+    "c": "Esteban Cabrera"
+   },
+   {
+    "x": -1.36,
+    "y": 1.42,
+    "s": "Perdidos",
+    "id": 78,
+    "c": "Cristian Barreiro"
+   },
+   {
+    "x": -1.974,
+    "y": 2.212,
+    "s": "Perdidos",
+    "id": 79,
+    "c": "Adrián Cabrera"
+   },
+   {
+    "x": 1.376,
+    "y": -0.343,
+    "s": "Regulares",
+    "id": 80,
+    "c": "Josué Quijije"
+   },
+   {
+    "x": -1.947,
+    "y": 2.213,
+    "s": "Perdidos",
+    "id": 81,
+    "c": "José Solórzano"
+   },
+   {
+    "x": 0.26,
+    "y": -0.713,
+    "s": "Regulares",
+    "id": 82,
+    "c": "Anthony Zamora"
+   },
+   {
+    "x": 1.088,
+    "y": -0.59,
+    "s": "Regulares",
+    "id": 83,
+    "c": "Pablo Barreiro"
+   },
+   {
+    "x": 0.416,
+    "y": -0.196,
+    "s": "Regulares",
+    "id": 84,
+    "c": "Daniel Párraga"
+   },
+   {
+    "x": 1.432,
+    "y": -0.082,
+    "s": "Regulares",
+    "id": 85,
+    "c": "Bryan Vera"
+   },
+   {
+    "x": -0.177,
+    "y": 0.274,
+    "s": "Regulares",
+    "id": 86,
+    "c": "Ricardo Mieles"
+   },
+   {
+    "x": 0.871,
+    "y": -0.311,
+    "s": "Regulares",
+    "id": 87,
+    "c": "Bryan Bravo"
+   },
+   {
+    "x": 2.491,
+    "y": 0.013,
+    "s": "Leales VIP",
+    "id": 88,
+    "c": "Kevin Macías"
+   },
+   {
+    "x": -0.594,
+    "y": -1.245,
+    "s": "En riesgo",
+    "id": 89,
+    "c": "Carlos Loor"
+   },
+   {
+    "x": -2.016,
+    "y": 0.158,
+    "s": "Perdidos",
+    "id": 90,
+    "c": "Andrés Bravo"
+   },
+   {
+    "x": -0.934,
+    "y": 2.182,
+    "s": "Perdidos",
+    "id": 91,
+    "c": "Anthony Reyes"
+   },
+   {
+    "x": 0.453,
+    "y": 0.785,
+    "s": "Regulares",
+    "id": 92,
+    "c": "Wilson Solórzano"
+   },
+   {
+    "x": -1.3,
+    "y": -2.181,
+    "s": "En riesgo",
+    "id": 93,
+    "c": "Bryan Pincay"
+   },
+   {
+    "x": -0.801,
+    "y": -1.772,
+    "s": "En riesgo",
+    "id": 94,
+    "c": "Cristian Delgado"
+   },
+   {
+    "x": 0.483,
+    "y": -0.701,
+    "s": "Regulares",
+    "id": 95,
+    "c": "Henry Álava"
+   },
+   {
+    "x": 4.058,
+    "y": 0.28,
+    "s": "Leales VIP",
+    "id": 96,
+    "c": "Ángel García"
+   },
+   {
+    "x": 3.346,
+    "y": 0.19,
+    "s": "Leales VIP",
+    "id": 97,
+    "c": "Francisco Cárdenas"
+   },
+   {
+    "x": 3.791,
+    "y": 0.282,
+    "s": "Leales VIP",
+    "id": 98,
+    "c": "Eduardo Burgos"
+   },
+   {
+    "x": -1.36,
+    "y": 0.492,
+    "s": "Perdidos",
+    "id": 100,
+    "c": "Jorge Párraga"
+   },
+   {
+    "x": 2.474,
+    "y": 0.202,
+    "s": "Leales VIP",
+    "id": 101,
+    "c": "Alejandro Mieles"
+   },
+   {
+    "x": 0.98,
+    "y": -0.356,
+    "s": "Regulares",
+    "id": 102,
+    "c": "Santiago Cárdenas"
+   },
+   {
+    "x": -0.136,
+    "y": -0.648,
+    "s": "Regulares",
+    "id": 103,
+    "c": "Fernando Delgado"
+   },
+   {
+    "x": -1.549,
+    "y": 2.349,
+    "s": "Perdidos",
+    "id": 104,
+    "c": "Luis Bravo"
+   },
+   {
+    "x": 1.219,
+    "y": -0.241,
+    "s": "Regulares",
+    "id": 105,
+    "c": "Pedro Pincay"
+   },
+   {
+    "x": 2.354,
+    "y": 0.081,
+    "s": "Leales VIP",
+    "id": 106,
+    "c": "Diego Giler"
+   },
+   {
+    "x": -0.788,
+    "y": 1.043,
+    "s": "Perdidos",
+    "id": 107,
+    "c": "Roberto Loor"
+   },
+   {
+    "x": 5.024,
+    "y": 0.421,
+    "s": "Leales VIP",
+    "id": 108,
+    "c": "Alejandro Chávez"
+   },
+   {
+    "x": -1.874,
+    "y": 2.079,
+    "s": "Perdidos",
+    "id": 109,
+    "c": "Francisco Zevallos"
+   },
+   {
+    "x": -1.927,
+    "y": 1.622,
+    "s": "Perdidos",
+    "id": 110,
+    "c": "Manuel Cárdenas"
+   },
+   {
+    "x": 0.442,
+    "y": 1.296,
+    "s": "Regulares",
+    "id": 111,
+    "c": "José Zevallos"
+   },
+   {
+    "x": -1.222,
+    "y": 1.179,
+    "s": "Perdidos",
+    "id": 112,
+    "c": "Pablo Macías"
+   },
+   {
+    "x": 1.128,
+    "y": -0.249,
+    "s": "Regulares",
+    "id": 113,
+    "c": "Marco Solórzano"
+   },
+   {
+    "x": -1.158,
+    "y": 2.609,
+    "s": "Perdidos",
+    "id": 114,
+    "c": "Bryan Chávez"
+   },
+   {
+    "x": -0.796,
+    "y": -1.578,
+    "s": "En riesgo",
+    "id": 115,
+    "c": "Manuel Vera"
+   },
+   {
+    "x": -1.837,
+    "y": 2.068,
+    "s": "Perdidos",
+    "id": 116,
+    "c": "Josué Moreira"
+   },
+   {
+    "x": 1.276,
+    "y": -0.052,
+    "s": "Regulares",
+    "id": 117,
+    "c": "Fernando Alcívar"
+   },
+   {
+    "x": -1.407,
+    "y": 1.709,
+    "s": "Perdidos",
+    "id": 118,
+    "c": "Gabriel Villamar"
+   },
+   {
+    "x": -0.737,
+    "y": -1.11,
+    "s": "En riesgo",
+    "id": 120,
+    "c": "Kevin Moreira"
+   },
+   {
+    "x": -1.948,
+    "y": 0.552,
+    "s": "Perdidos",
+    "id": 121,
+    "c": "Byron Pazmiño"
+   },
+   {
+    "x": -2.73,
+    "y": -0.17,
+    "s": "En riesgo",
+    "id": 122,
+    "c": "Anthony Castro"
+   },
+   {
+    "x": 1.575,
+    "y": 0.253,
+    "s": "Regulares",
+    "id": 123,
+    "c": "Fernando Pérez"
+   },
+   {
+    "x": 0.607,
+    "y": 0.526,
+    "s": "Regulares",
+    "id": 124,
+    "c": "Jorge Macías"
+   },
+   {
+    "x": 0.566,
+    "y": 1.204,
+    "s": "Regulares",
+    "id": 125,
+    "c": "Pablo Vera"
+   },
+   {
+    "x": 0.695,
+    "y": 1.357,
+    "s": "Regulares",
+    "id": 126,
+    "c": "Pedro Loor"
+   },
+   {
+    "x": 0.442,
+    "y": -0.545,
+    "s": "Regulares",
+    "id": 127,
+    "c": "Daniel Quijije"
+   },
+   {
+    "x": -1.271,
+    "y": 2.57,
+    "s": "Perdidos",
+    "id": 128,
+    "c": "Adrián Delgado"
+   },
+   {
+    "x": 3.548,
+    "y": 0.272,
+    "s": "Leales VIP",
+    "id": 129,
+    "c": "Sebastián Párraga"
+   },
+   {
+    "x": -1.924,
+    "y": 1.505,
+    "s": "Perdidos",
+    "id": 130,
+    "c": "Josué Macías"
+   },
+   {
+    "x": -1.172,
+    "y": -1.975,
+    "s": "En riesgo",
+    "id": 131,
+    "c": "Wilson Navarrete"
+   },
+   {
+    "x": 0.31,
+    "y": -0.457,
+    "s": "Regulares",
+    "id": 132,
+    "c": "Ricardo Tuárez"
+   },
+   {
+    "x": -1.851,
+    "y": 2.012,
+    "s": "Perdidos",
+    "id": 133,
+    "c": "Pedro Anchundia"
+   },
+   {
+    "x": 1.889,
+    "y": -0.049,
+    "s": "Leales VIP",
+    "id": 134,
+    "c": "Cristian Mera"
+   },
+   {
+    "x": -1.836,
+    "y": 1.997,
+    "s": "Perdidos",
+    "id": 135,
+    "c": "Bryan Mera"
+   },
+   {
+    "x": 1.109,
+    "y": 0.883,
+    "s": "Regulares",
+    "id": 136,
+    "c": "Pablo García"
+   },
+   {
+    "x": 2.738,
+    "y": 0.192,
+    "s": "Leales VIP",
+    "id": 137,
+    "c": "Byron Delgado"
+   },
+   {
+    "x": -2.046,
+    "y": 0.345,
+    "s": "Perdidos",
+    "id": 138,
+    "c": "Henry Cedeño"
+   },
+   {
+    "x": -2.196,
+    "y": -0.195,
+    "s": "En riesgo",
+    "id": 139,
+    "c": "Francisco Vera"
+   },
+   {
+    "x": 0.527,
+    "y": 0.44,
+    "s": "Regulares",
+    "id": 140,
+    "c": "Ángel Rivas"
+   },
+   {
+    "x": -1.743,
+    "y": -2.134,
+    "s": "En riesgo",
+    "id": 141,
+    "c": "Fernando Villamar"
+   },
+   {
+    "x": 0.824,
+    "y": -0.312,
+    "s": "Regulares",
+    "id": 142,
+    "c": "Ángel Párraga"
+   },
+   {
+    "x": 0.555,
+    "y": -0.643,
+    "s": "Regulares",
+    "id": 143,
+    "c": "Bryan Cabrera"
+   },
+   {
+    "x": 1.642,
+    "y": -0.16,
+    "s": "Regulares",
+    "id": 144,
+    "c": "Eduardo Chávez"
+   },
+   {
+    "x": -1.825,
+    "y": 1.958,
+    "s": "Perdidos",
+    "id": 145,
+    "c": "Emilio Navarrete"
+   },
+   {
+    "x": 1.536,
+    "y": -0.099,
+    "s": "Regulares",
+    "id": 146,
+    "c": "Luis Rodríguez"
+   },
+   {
+    "x": -0.363,
+    "y": -0.966,
+    "s": "En riesgo",
+    "id": 147,
+    "c": "Javier Mera"
+   },
+   {
+    "x": 0.431,
+    "y": -0.428,
+    "s": "Regulares",
+    "id": 148,
+    "c": "Adrián Alcívar"
+   },
+   {
+    "x": -1.818,
+    "y": 1.942,
+    "s": "Perdidos",
+    "id": 149,
+    "c": "Kevin Cabrera"
+   },
+   {
+    "x": 0.804,
+    "y": -0.463,
+    "s": "Regulares",
+    "id": 150,
+    "c": "Ángel Basurto"
+   },
+   {
+    "x": -1.103,
+    "y": 1.935,
+    "s": "Perdidos",
+    "id": 151,
+    "c": "Carlos Álava"
+   },
+   {
+    "x": -1.799,
+    "y": 1.926,
+    "s": "Perdidos",
+    "id": 152,
+    "c": "Ángel Villamar"
+   },
+   {
+    "x": -1.49,
+    "y": 1.679,
+    "s": "Perdidos",
+    "id": 153,
+    "c": "Sebastián Barreiro"
+   },
+   {
+    "x": -1.625,
+    "y": -2.291,
+    "s": "En riesgo",
+    "id": 154,
+    "c": "Daniel Santana"
+   },
+   {
+    "x": 0.667,
+    "y": -0.547,
+    "s": "Regulares",
+    "id": 155,
+    "c": "Marco García"
+   },
+   {
+    "x": 1.59,
+    "y": -0.07,
+    "s": "Regulares",
+    "id": 156,
+    "c": "Henry Chávez"
+   },
+   {
+    "x": 2.539,
+    "y": 0.107,
+    "s": "Leales VIP",
+    "id": 157,
+    "c": "Gabriel Bravo"
+   },
+   {
+    "x": -0.797,
+    "y": -1.365,
+    "s": "En riesgo",
+    "id": 158,
+    "c": "Manuel Castro"
+   },
+   {
+    "x": 0.715,
+    "y": -0.479,
+    "s": "Regulares",
+    "id": 160,
+    "c": "Sebastián Vera"
+   },
+   {
+    "x": -1.362,
+    "y": -2.302,
+    "s": "En riesgo",
+    "id": 161,
+    "c": "Pablo Castro"
+   },
+   {
+    "x": 0.25,
+    "y": -0.635,
+    "s": "Regulares",
+    "id": 162,
+    "c": "Javier Párraga"
+   },
+   {
+    "x": -1.791,
+    "y": 1.883,
+    "s": "Perdidos",
+    "id": 163,
+    "c": "Miguel García"
+   },
+   {
+    "x": 0.945,
+    "y": -0.209,
+    "s": "Regulares",
+    "id": 164,
+    "c": "Adrián Burgos"
+   },
+   {
+    "x": 0.571,
+    "y": -0.527,
+    "s": "Regulares",
+    "id": 166,
+    "c": "Esteban Ponce"
+   },
+   {
+    "x": 0.528,
+    "y": -0.587,
+    "s": "Regulares",
+    "id": 167,
+    "c": "Esteban Navarrete"
+   },
+   {
+    "x": 0.829,
+    "y": -0.356,
+    "s": "Regulares",
+    "id": 168,
+    "c": "Steven López"
+   },
+   {
+    "x": -1.606,
+    "y": -0.418,
+    "s": "En riesgo",
+    "id": 169,
+    "c": "Santiago Zevallos"
+   },
+   {
+    "x": 1.018,
+    "y": -0.304,
+    "s": "Regulares",
+    "id": 170,
+    "c": "José Mieles"
+   },
+   {
+    "x": 2.011,
+    "y": 0.034,
+    "s": "Leales VIP",
+    "id": 171,
+    "c": "Fernando Macías"
+   },
+   {
+    "x": 1.146,
+    "y": -0.257,
+    "s": "Regulares",
+    "id": 172,
+    "c": "Francisco Anchundia"
+   },
+   {
+    "x": -1.797,
+    "y": 1.847,
+    "s": "Perdidos",
+    "id": 173,
+    "c": "Gabriel Zevallos"
+   },
+   {
+    "x": 1.246,
+    "y": -0.083,
+    "s": "Regulares",
+    "id": 174,
+    "c": "Santiago Cevallos"
+   },
+   {
+    "x": 0.408,
+    "y": -0.603,
+    "s": "Regulares",
+    "id": 175,
+    "c": "David Vera"
+   },
+   {
+    "x": -0.509,
+    "y": -0.987,
+    "s": "En riesgo",
+    "id": 176,
+    "c": "Ricardo Muñoz"
+   },
+   {
+    "x": -0.892,
+    "y": 1.364,
+    "s": "Perdidos",
+    "id": 177,
+    "c": "Sebastián Rivas"
+   },
+   {
+    "x": 2.027,
+    "y": 0.108,
+    "s": "Leales VIP",
+    "id": 179,
+    "c": "Wilson Cevallos"
+   },
+   {
+    "x": 1.977,
+    "y": -0.036,
+    "s": "Leales VIP",
+    "id": 181,
+    "c": "Alejandro Cevallos"
+   },
+   {
+    "x": -0.519,
+    "y": 0.626,
+    "s": "Perdidos",
+    "id": 182,
+    "c": "Emilio Álava"
+   },
+   {
+    "x": 5.067,
+    "y": 0.451,
+    "s": "Leales VIP",
+    "id": 183,
+    "c": "Jonathan García"
+   },
+   {
+    "x": -1.753,
+    "y": 1.793,
+    "s": "Perdidos",
+    "id": 184,
+    "c": "Steven Muñoz"
+   },
+   {
+    "x": 1.147,
+    "y": -0.237,
+    "s": "Regulares",
+    "id": 186,
+    "c": "Bryan Muñoz"
+   },
+   {
+    "x": -1.757,
+    "y": 1.777,
+    "s": "Perdidos",
+    "id": 187,
+    "c": "Javier Burgos"
+   },
+   {
+    "x": -1.57,
+    "y": -1.49,
+    "s": "En riesgo",
+    "id": 188,
+    "c": "Sebastián Pazmiño"
+   },
+   {
+    "x": -1.411,
+    "y": 0.821,
+    "s": "Perdidos",
+    "id": 189,
+    "c": "Luis Villamar"
+   },
+   {
+    "x": 0.358,
+    "y": -0.509,
+    "s": "Regulares",
+    "id": 190,
+    "c": "Josué Salazar"
+   },
+   {
+    "x": 0.34,
+    "y": -0.508,
+    "s": "Regulares",
+    "id": 191,
+    "c": "Javier Solórzano"
+   },
+   {
+    "x": 2.24,
+    "y": 0.099,
+    "s": "Leales VIP",
+    "id": 192,
+    "c": "Emilio Muñoz"
+   },
+   {
+    "x": -1.137,
+    "y": 1.664,
+    "s": "Perdidos",
+    "id": 193,
+    "c": "Washington Rodríguez"
+   },
+   {
+    "x": -0.117,
+    "y": -0.765,
+    "s": "Regulares",
+    "id": 194,
+    "c": "Ricardo Bravo"
+   },
+   {
+    "x": -1.721,
+    "y": 1.734,
+    "s": "Perdidos",
+    "id": 195,
+    "c": "Roberto Tuárez"
+   },
+   {
+    "x": 1.765,
+    "y": -0.02,
+    "s": "Leales VIP",
+    "id": 196,
+    "c": "Santiago Solórzano"
+   },
+   {
+    "x": 1.6,
+    "y": 0.089,
+    "s": "Regulares",
+    "id": 197,
+    "c": "Anthony Loor"
+   },
+   {
+    "x": 2.384,
+    "y": 0.024,
+    "s": "Leales VIP",
+    "id": 200,
+    "c": "Jonathan Villamar"
+   },
+   {
+    "x": -1.701,
+    "y": 1.706,
+    "s": "Perdidos",
+    "id": 201,
+    "c": "Pedro Molina"
+   },
+   {
+    "x": -1.739,
+    "y": 1.706,
+    "s": "Perdidos",
+    "id": 202,
+    "c": "Roberto Palma"
+   },
+   {
+    "x": -1.51,
+    "y": -2.447,
+    "s": "En riesgo",
+    "id": 203,
+    "c": "Steven García"
+   },
+   {
+    "x": 0.082,
+    "y": -0.04,
+    "s": "Regulares",
+    "id": 204,
+    "c": "Jonathan Vélez"
+   },
+   {
+    "x": -1.701,
+    "y": 1.691,
+    "s": "Perdidos",
+    "id": 205,
+    "c": "Eduardo Salazar"
+   },
+   {
+    "x": -1.722,
+    "y": 1.702,
+    "s": "Perdidos",
+    "id": 206,
+    "c": "Fernando Cárdenas"
+   },
+   {
+    "x": 0.761,
+    "y": -0.251,
+    "s": "Regulares",
+    "id": 207,
+    "c": "Bryan Molina"
+   },
+   {
+    "x": -1.719,
+    "y": 1.694,
+    "s": "Perdidos",
+    "id": 208,
+    "c": "Alejandro Cedeño"
+   },
+   {
+    "x": 0.667,
+    "y": -0.384,
+    "s": "Regulares",
+    "id": 209,
+    "c": "David Intriago"
+   },
+   {
+    "x": 0.36,
+    "y": -0.418,
+    "s": "Regulares",
+    "id": 210,
+    "c": "José García"
+   },
+   {
+    "x": 2.978,
+    "y": 0.272,
+    "s": "Leales VIP",
+    "id": 211,
+    "c": "Alejandro Palma"
+   },
+   {
+    "x": -0.122,
+    "y": 0.957,
+    "s": "Regulares",
+    "id": 212,
+    "c": "Diego Reyes"
+   },
+   {
+    "x": -0.718,
+    "y": -1.086,
+    "s": "En riesgo",
+    "id": 213,
+    "c": "Marco Molina"
+   },
+   {
+    "x": 0.548,
+    "y": -0.497,
+    "s": "Regulares",
+    "id": 214,
+    "c": "Anthony Cabrera"
+   },
+   {
+    "x": -1.291,
+    "y": 1.204,
+    "s": "Perdidos",
+    "id": 215,
+    "c": "David Salazar"
+   },
+   {
+    "x": 0.245,
+    "y": -0.588,
+    "s": "Regulares",
+    "id": 216,
+    "c": "Carlos Vélez"
+   },
+   {
+    "x": 2.139,
+    "y": 0.016,
+    "s": "Leales VIP",
+    "id": 217,
+    "c": "Bryan Solórzano"
+   },
+   {
+    "x": -1.245,
+    "y": 1.082,
+    "s": "Perdidos",
+    "id": 218,
+    "c": "Miguel Moreira"
+   },
+   {
+    "x": 1.44,
+    "y": -0.045,
+    "s": "Regulares",
+    "id": 219,
+    "c": "Jonathan Reyes"
+   },
+   {
+    "x": 2.095,
+    "y": 0.075,
+    "s": "Leales VIP",
+    "id": 220,
+    "c": "Sebastián Mieles"
+   },
+   {
+    "x": 0.571,
+    "y": -0.343,
+    "s": "Regulares",
+    "id": 221,
+    "c": "Bryan Macías"
+   },
+   {
+    "x": -0.141,
+    "y": 1.5,
+    "s": "Perdidos",
+    "id": 222,
+    "c": "Wilson Bravo"
+   },
+   {
+    "x": 1.658,
+    "y": -0.066,
+    "s": "Regulares",
+    "id": 223,
+    "c": "Sebastián Giler"
+   },
+   {
+    "x": -2.184,
+    "y": 0.075,
+    "s": "En riesgo",
+    "id": 224,
+    "c": "Byron Rivas"
+   },
+   {
+    "x": -1.187,
+    "y": -1.797,
+    "s": "En riesgo",
+    "id": 225,
+    "c": "Byron Alcívar"
+   },
+   {
+    "x": 1.995,
+    "y": 0.167,
+    "s": "Leales VIP",
+    "id": 226,
+    "c": "Luis Zamora"
+   },
+   {
+    "x": 0.48,
+    "y": -0.151,
+    "s": "Regulares",
+    "id": 227,
+    "c": "Alejandro Giler"
+   },
+   {
+    "x": 0.186,
+    "y": -0.095,
+    "s": "Regulares",
+    "id": 228,
+    "c": "Pedro Párraga"
+   },
+   {
+    "x": -1.806,
+    "y": -2.218,
+    "s": "En riesgo",
+    "id": 229,
+    "c": "José Párraga"
+   },
+   {
+    "x": 5.013,
+    "y": 0.431,
+    "s": "Leales VIP",
+    "id": 230,
+    "c": "Ángel Tuárez"
+   },
+   {
+    "x": 2.241,
+    "y": 0.179,
+    "s": "Leales VIP",
+    "id": 231,
+    "c": "Ricardo Quijije"
+   },
+   {
+    "x": 0.165,
+    "y": -0.752,
+    "s": "Regulares",
+    "id": 232,
+    "c": "Anthony Muñoz"
+   },
+   {
+    "x": 1.197,
+    "y": -0.133,
+    "s": "Regulares",
+    "id": 233,
+    "c": "Pedro Álava"
+   },
+   {
+    "x": 2.919,
+    "y": 0.121,
+    "s": "Leales VIP",
+    "id": 234,
+    "c": "José Ponce"
+   },
+   {
+    "x": 0.404,
+    "y": -0.614,
+    "s": "Regulares",
+    "id": 235,
+    "c": "Josué Rivas"
+   },
+   {
+    "x": 5.018,
+    "y": 0.461,
+    "s": "Leales VIP",
+    "id": 236,
+    "c": "Pablo Santana"
+   },
+   {
+    "x": 0.391,
+    "y": -0.521,
+    "s": "Regulares",
+    "id": 237,
+    "c": "Santiago Salazar"
+   },
+   {
+    "x": -0.031,
+    "y": -0.539,
+    "s": "Regulares",
+    "id": 238,
+    "c": "Ricardo Navarrete"
+   },
+   {
+    "x": -1.69,
+    "y": 1.6,
+    "s": "Perdidos",
+    "id": 239,
+    "c": "Miguel Anchundia"
+   },
+   {
+    "x": 4.709,
+    "y": 0.367,
+    "s": "Leales VIP",
+    "id": 240,
+    "c": "Washington Salazar"
+   },
+   {
+    "x": 0.209,
+    "y": -0.392,
+    "s": "Regulares",
+    "id": 241,
+    "c": "Marco Macías"
+   },
+   {
+    "x": 5.055,
+    "y": 0.431,
+    "s": "Leales VIP",
+    "id": 242,
+    "c": "Luis Cevallos"
+   },
+   {
+    "x": 0.742,
+    "y": -0.11,
+    "s": "Regulares",
+    "id": 243,
+    "c": "Miguel Villamar"
+   },
+   {
+    "x": -0.987,
+    "y": -1.405,
+    "s": "En riesgo",
+    "id": 244,
+    "c": "Pablo Intriago"
+   },
+   {
+    "x": 0.335,
+    "y": -0.449,
+    "s": "Regulares",
+    "id": 245,
+    "c": "Mateo Bravo"
+   },
+   {
+    "x": -0.685,
+    "y": -0.918,
+    "s": "En riesgo",
+    "id": 246,
+    "c": "Adrián Zevallos"
+   },
+   {
+    "x": -0.487,
+    "y": 0.768,
+    "s": "Perdidos",
+    "id": 247,
+    "c": "Eduardo Santana"
+   },
+   {
+    "x": 0.821,
+    "y": -0.434,
+    "s": "Regulares",
+    "id": 248,
+    "c": "Gabriel Basurto"
+   },
+   {
+    "x": 0.598,
+    "y": -0.433,
+    "s": "Regulares",
+    "id": 249,
+    "c": "Andrés Molina"
+   },
+   {
+    "x": 0.332,
+    "y": 1.441,
+    "s": "Regulares",
+    "id": 250,
+    "c": "Washington Rivas"
+   },
+   {
+    "x": 5.066,
+    "y": 0.484,
+    "s": "Leales VIP",
+    "id": 251,
+    "c": "Mateo Intriago"
+   },
+   {
+    "x": 0.548,
+    "y": -0.449,
+    "s": "Regulares",
+    "id": 252,
+    "c": "Wilson Cabrera"
+   },
+   {
+    "x": -1.302,
+    "y": -1.574,
+    "s": "En riesgo",
+    "id": 253,
+    "c": "Jonathan Moreira"
+   },
+   {
+    "x": 1.598,
+    "y": 0.093,
+    "s": "Regulares",
+    "id": 254,
+    "c": "Kevin Burgos"
+   },
+   {
+    "x": 2.296,
+    "y": 0.11,
+    "s": "Leales VIP",
+    "id": 255,
+    "c": "Carlos Cevallos"
+   },
+   {
+    "x": 1.145,
+    "y": -0.088,
+    "s": "Regulares",
+    "id": 256,
+    "c": "Daniel Pincay"
+   },
+   {
+    "x": 4.986,
+    "y": 0.441,
+    "s": "Leales VIP",
+    "id": 257,
+    "c": "Miguel Mera"
+   },
+   {
+    "x": 0.746,
+    "y": -0.231,
+    "s": "Regulares",
+    "id": 258,
+    "c": "Sebastián Cedeño"
+   },
+   {
+    "x": 0.18,
+    "y": -0.317,
+    "s": "Regulares",
+    "id": 260,
+    "c": "Pedro Delgado"
+   },
+   {
+    "x": 4.262,
+    "y": 0.414,
+    "s": "Leales VIP",
+    "id": 261,
+    "c": "Santiago Cabrera"
+   },
+   {
+    "x": 0.582,
+    "y": -0.151,
+    "s": "Regulares",
+    "id": 262,
+    "c": "Javier Macías"
+   },
+   {
+    "x": 3.779,
+    "y": 0.384,
+    "s": "Leales VIP",
+    "id": 263,
+    "c": "Daniel Mieles"
+   },
+   {
+    "x": -0.632,
+    "y": -1.392,
+    "s": "En riesgo",
+    "id": 264,
+    "c": "Byron Villamar"
+   },
+   {
+    "x": -1.199,
+    "y": -0.109,
+    "s": "En riesgo",
+    "id": 265,
+    "c": "Diego Villamar"
+   },
+   {
+    "x": -0.276,
+    "y": -0.669,
+    "s": "Regulares",
+    "id": 266,
+    "c": "Wilson López"
+   },
+   {
+    "x": -1.588,
+    "y": 1.463,
+    "s": "Perdidos",
+    "id": 267,
+    "c": "Adrián Navarrete"
+   },
+   {
+    "x": 1.791,
+    "y": 0.054,
+    "s": "Leales VIP",
+    "id": 268,
+    "c": "Pablo Giler"
+   },
+   {
+    "x": 1.427,
+    "y": -0.061,
+    "s": "Regulares",
+    "id": 269,
+    "c": "Nicolás Zamora"
+   },
+   {
+    "x": 0.436,
+    "y": -0.503,
+    "s": "Regulares",
+    "id": 270,
+    "c": "Anthony López"
+   },
+   {
+    "x": -1.615,
+    "y": 1.463,
+    "s": "Perdidos",
+    "id": 271,
+    "c": "Steven Cárdenas"
+   },
+   {
+    "x": 1.451,
+    "y": -0.04,
+    "s": "Regulares",
+    "id": 272,
+    "c": "Sebastián Molina"
+   },
+   {
+    "x": -0.5,
+    "y": 0.296,
+    "s": "Regulares",
+    "id": 273,
+    "c": "Andrés Solórzano"
+   },
+   {
+    "x": -0.624,
+    "y": 0.962,
+    "s": "Perdidos",
+    "id": 274,
+    "c": "Esteban Molina"
+   },
+   {
+    "x": 0.248,
+    "y": -0.433,
+    "s": "Regulares",
+    "id": 275,
+    "c": "Kevin García"
+   },
+   {
+    "x": -1.369,
+    "y": -2.047,
+    "s": "En riesgo",
+    "id": 276,
+    "c": "Eduardo Macías"
+   },
+   {
+    "x": -0.521,
+    "y": -0.845,
+    "s": "Regulares",
+    "id": 277,
+    "c": "Byron Rodríguez"
+   },
+   {
+    "x": -1.641,
+    "y": -0.637,
+    "s": "En riesgo",
+    "id": 278,
+    "c": "Emilio Cedeño"
+   },
+   {
+    "x": 4.936,
+    "y": 0.432,
+    "s": "Leales VIP",
+    "id": 279,
+    "c": "Anthony Vera"
+   },
+   {
+    "x": -2.246,
+    "y": -1.54,
+    "s": "En riesgo",
+    "id": 280,
+    "c": "Anthony Chávez"
+   },
+   {
+    "x": 0.857,
+    "y": -0.274,
+    "s": "Regulares",
+    "id": 281,
+    "c": "Jonathan Mendoza"
+   },
+   {
+    "x": -2.591,
+    "y": -1.212,
+    "s": "En riesgo",
+    "id": 282,
+    "c": "Mateo Rivas"
+   },
+   {
+    "x": 1.423,
+    "y": 0.037,
+    "s": "Regulares",
+    "id": 284,
+    "c": "Adrián García"
+   },
+   {
+    "x": -1.572,
+    "y": 1.404,
+    "s": "Perdidos",
+    "id": 285,
+    "c": "Marco Mendoza"
+   },
+   {
+    "x": -0.703,
+    "y": 0.179,
+    "s": "Regulares",
+    "id": 286,
+    "c": "Fernando Bravo"
+   },
+   {
+    "x": 1.092,
+    "y": -0.167,
+    "s": "Regulares",
+    "id": 287,
+    "c": "Pablo Cárdenas"
+   },
+   {
+    "x": 1.738,
+    "y": 0.054,
+    "s": "Leales VIP",
+    "id": 288,
+    "c": "Gabriel Cárdenas"
+   },
+   {
+    "x": -1.315,
+    "y": -0.375,
+    "s": "En riesgo",
+    "id": 289,
+    "c": "Wilson Anchundia"
+   },
+   {
+    "x": 0.596,
+    "y": 0.348,
+    "s": "Regulares",
+    "id": 290,
+    "c": "Wilson Molina"
+   },
+   {
+    "x": 2.08,
+    "y": 0.119,
+    "s": "Leales VIP",
+    "id": 291,
+    "c": "Mateo Navarrete"
+   },
+   {
+    "x": 4.084,
+    "y": 0.396,
+    "s": "Leales VIP",
+    "id": 292,
+    "c": "Marco Loor"
+   },
+   {
+    "x": -0.195,
+    "y": -0.176,
+    "s": "Regulares",
+    "id": 293,
+    "c": "Josué Mendoza"
+   },
+   {
+    "x": 1.626,
+    "y": 0.091,
+    "s": "Regulares",
+    "id": 294,
+    "c": "David Pérez"
+   },
+   {
+    "x": -0.793,
+    "y": 0.514,
+    "s": "Perdidos",
+    "id": 295,
+    "c": "Steven Pérez"
+   },
+   {
+    "x": 1.95,
+    "y": 0.133,
+    "s": "Leales VIP",
+    "id": 296,
+    "c": "Steven Quijije"
+   },
+   {
+    "x": 1.213,
+    "y": 0.08,
+    "s": "Regulares",
+    "id": 297,
+    "c": "Kevin Giler"
+   },
+   {
+    "x": 2.234,
+    "y": 0.202,
+    "s": "Leales VIP",
+    "id": 298,
+    "c": "Byron Ponce"
+   },
+   {
+    "x": 0.858,
+    "y": 0.876,
+    "s": "Regulares",
+    "id": 299,
+    "c": "Wilson Zambrano"
+   },
+   {
+    "x": -1.232,
+    "y": -1.559,
+    "s": "En riesgo",
+    "id": 300,
+    "c": "Ángel Alcívar"
+   },
+   {
+    "x": 0.136,
+    "y": -0.783,
+    "s": "Regulares",
+    "id": 301,
+    "c": "Luis Álava"
+   },
+   {
+    "x": 0.085,
+    "y": -0.388,
+    "s": "Regulares",
+    "id": 302,
+    "c": "Byron López"
+   },
+   {
+    "x": -1.54,
+    "y": 1.31,
+    "s": "Perdidos",
+    "id": 303,
+    "c": "Fernando Ponce"
+   },
+   {
+    "x": -1.158,
+    "y": -1.546,
+    "s": "En riesgo",
+    "id": 304,
+    "c": "Josué Basurto"
+   },
+   {
+    "x": 2.056,
+    "y": 0.148,
+    "s": "Leales VIP",
+    "id": 306,
+    "c": "Josué Reyes"
+   },
+   {
+    "x": 5.071,
+    "y": 0.465,
+    "s": "Leales VIP",
+    "id": 307,
+    "c": "Manuel García"
+   },
+   {
+    "x": 0.233,
+    "y": -0.376,
+    "s": "Regulares",
+    "id": 308,
+    "c": "Josué Álava"
+   },
+   {
+    "x": 0.137,
+    "y": 0.065,
+    "s": "Regulares",
+    "id": 309,
+    "c": "José Navarrete"
+   },
+   {
+    "x": 0.071,
+    "y": -0.548,
+    "s": "Regulares",
+    "id": 310,
+    "c": "Roberto González"
+   },
+   {
+    "x": -0.643,
+    "y": -0.827,
+    "s": "En riesgo",
+    "id": 311,
+    "c": "Javier Bravo"
+   },
+   {
+    "x": 1.076,
+    "y": 0.048,
+    "s": "Regulares",
+    "id": 313,
+    "c": "Josué Párraga"
+   },
+   {
+    "x": -1.489,
+    "y": 1.224,
+    "s": "Perdidos",
+    "id": 314,
+    "c": "Marco Basurto"
+   },
+   {
+    "x": 0.44,
+    "y": -0.394,
+    "s": "Regulares",
+    "id": 315,
+    "c": "Luis Pazmiño"
+   },
+   {
+    "x": -1.478,
+    "y": 1.2,
+    "s": "Perdidos",
+    "id": 316,
+    "c": "Daniel Anchundia"
+   },
+   {
+    "x": 1.108,
+    "y": -0.084,
+    "s": "Regulares",
+    "id": 317,
+    "c": "Marco Giler"
+   },
+   {
+    "x": -1.838,
+    "y": -0.1,
+    "s": "En riesgo",
+    "id": 318,
+    "c": "Marco Salazar"
+   },
+   {
+    "x": -0.136,
+    "y": -0.406,
+    "s": "Regulares",
+    "id": 319,
+    "c": "Bryan Basurto"
+   },
+   {
+    "x": 1.703,
+    "y": 0.094,
+    "s": "Regulares",
+    "id": 320,
+    "c": "Henry González"
+   },
+   {
+    "x": 2.055,
+    "y": 0.334,
+    "s": "Leales VIP",
+    "id": 321,
+    "c": "Andrés Anchundia"
+   },
+   {
+    "x": -0.403,
+    "y": -0.962,
+    "s": "Regulares",
+    "id": 322,
+    "c": "Cristian Basurto"
+   },
+   {
+    "x": -1.351,
+    "y": -1.525,
+    "s": "En riesgo",
+    "id": 323,
+    "c": "Washington Zambrano"
+   },
+   {
+    "x": 0.687,
+    "y": -0.122,
+    "s": "Regulares",
+    "id": 324,
+    "c": "Fernando Vélez"
+   },
+   {
+    "x": -0.062,
+    "y": -0.503,
+    "s": "Regulares",
+    "id": 325,
+    "c": "Fernando Giler"
+   },
+   {
+    "x": 1.524,
+    "y": 0.308,
+    "s": "Regulares",
+    "id": 326,
+    "c": "Nicolás Villamar"
+   },
+   {
+    "x": 1.162,
+    "y": -0.031,
+    "s": "Regulares",
+    "id": 327,
+    "c": "Emilio Anchundia"
+   },
+   {
+    "x": -1.942,
+    "y": -2.187,
+    "s": "En riesgo",
+    "id": 328,
+    "c": "José Salazar"
+   },
+   {
+    "x": -0.582,
+    "y": -0.952,
+    "s": "En riesgo",
+    "id": 329,
+    "c": "Adrián Santana"
+   },
+   {
+    "x": -1.897,
+    "y": -0.182,
+    "s": "En riesgo",
+    "id": 330,
+    "c": "Wilson Zevallos"
+   },
+   {
+    "x": -0.353,
+    "y": -0.28,
+    "s": "Regulares",
+    "id": 331,
+    "c": "Anthony Intriago"
+   },
+   {
+    "x": -0.565,
+    "y": -0.971,
+    "s": "En riesgo",
+    "id": 332,
+    "c": "Anthony Pincay"
+   },
+   {
+    "x": -0.197,
+    "y": -0.778,
+    "s": "Regulares",
+    "id": 333,
+    "c": "Emilio Tuárez"
+   },
+   {
+    "x": 0.986,
+    "y": -0.031,
+    "s": "Regulares",
+    "id": 334,
+    "c": "Pedro Giler"
+   },
+   {
+    "x": 0.033,
+    "y": -0.454,
+    "s": "Regulares",
+    "id": 335,
+    "c": "Nicolás Zevallos"
+   },
+   {
+    "x": -1.323,
+    "y": 0.559,
+    "s": "Perdidos",
+    "id": 336,
+    "c": "Ricardo López"
+   },
+   {
+    "x": -1.103,
+    "y": 1.434,
+    "s": "Perdidos",
+    "id": 337,
+    "c": "Adrián Reyes"
+   },
+   {
+    "x": 1.252,
+    "y": 0.109,
+    "s": "Regulares",
+    "id": 338,
+    "c": "Pedro Burgos"
+   },
+   {
+    "x": -1.567,
+    "y": 0.463,
+    "s": "Perdidos",
+    "id": 339,
+    "c": "Kevin Basurto"
+   },
+   {
+    "x": 0.514,
+    "y": -0.146,
+    "s": "Regulares",
+    "id": 340,
+    "c": "Eduardo García"
+   },
+   {
+    "x": -0.434,
+    "y": -0.69,
+    "s": "Regulares",
+    "id": 341,
+    "c": "Javier Reyes"
+   },
+   {
+    "x": -0.692,
+    "y": -1.357,
+    "s": "En riesgo",
+    "id": 342,
+    "c": "Daniel Zambrano"
+   },
+   {
+    "x": -2.411,
+    "y": -1.459,
+    "s": "En riesgo",
+    "id": 343,
+    "c": "Sebastián Reyes"
+   },
+   {
+    "x": 0.305,
+    "y": -0.03,
+    "s": "Regulares",
+    "id": 344,
+    "c": "Anthony Palma"
+   },
+   {
+    "x": 3.383,
+    "y": 0.346,
+    "s": "Leales VIP",
+    "id": 345,
+    "c": "Washington García"
+   },
+   {
+    "x": -1.352,
+    "y": 0.855,
+    "s": "Perdidos",
+    "id": 346,
+    "c": "Kevin Muñoz"
+   },
+   {
+    "x": -1.064,
+    "y": 0.24,
+    "s": "Perdidos",
+    "id": 347,
+    "c": "Santiago Rodríguez"
+   },
+   {
+    "x": -0.7,
+    "y": 1.263,
+    "s": "Perdidos",
+    "id": 348,
+    "c": "José Reyes"
+   },
+   {
+    "x": -1.43,
+    "y": 1.114,
+    "s": "Perdidos",
+    "id": 349,
+    "c": "Esteban Mieles"
+   },
+   {
+    "x": 0.219,
+    "y": -0.417,
+    "s": "Regulares",
+    "id": 350,
+    "c": "Pedro Solórzano"
+   },
+   {
+    "x": 0.044,
+    "y": -0.655,
+    "s": "Regulares",
+    "id": 352,
+    "c": "Washington Solórzano"
+   },
+   {
+    "x": 0.994,
+    "y": -0.033,
+    "s": "Regulares",
+    "id": 353,
+    "c": "Santiago López"
+   },
+   {
+    "x": -0.001,
+    "y": 0.156,
+    "s": "Regulares",
+    "id": 354,
+    "c": "Roberto Santana"
+   },
+   {
+    "x": 1.083,
+    "y": 0.173,
+    "s": "Regulares",
+    "id": 355,
+    "c": "Kevin Zamora"
+   },
+   {
+    "x": 2.338,
+    "y": 0.28,
+    "s": "Leales VIP",
+    "id": 356,
+    "c": "Jonathan Loor"
+   },
+   {
+    "x": -0.933,
+    "y": -1.216,
+    "s": "En riesgo",
+    "id": 357,
+    "c": "Luis Cabrera"
+   },
+   {
+    "x": -0.42,
+    "y": 0.378,
+    "s": "Regulares",
+    "id": 358,
+    "c": "Cristian Navarrete"
+   },
+   {
+    "x": 0.026,
+    "y": -0.503,
+    "s": "Regulares",
+    "id": 360,
+    "c": "Wilson Pazmiño"
+   },
+   {
+    "x": 1.31,
+    "y": -0.051,
+    "s": "Regulares",
+    "id": 361,
+    "c": "Daniel Rodríguez"
+   },
+   {
+    "x": -1.434,
+    "y": 1.047,
+    "s": "Perdidos",
+    "id": 362,
+    "c": "Steven Zambrano"
+   },
+   {
+    "x": -0.336,
+    "y": -0.498,
+    "s": "Regulares",
+    "id": 364,
+    "c": "Steven Burgos"
+   },
+   {
+    "x": 0.904,
+    "y": 0.008,
+    "s": "Regulares",
+    "id": 365,
+    "c": "Santiago Quijije"
+   },
+   {
+    "x": 0.715,
+    "y": -0.117,
+    "s": "Regulares",
+    "id": 366,
+    "c": "Nicolás Moreira"
+   },
+   {
+    "x": -1.618,
+    "y": 0.073,
+    "s": "Perdidos",
+    "id": 367,
+    "c": "Sebastián Macías"
+   },
+   {
+    "x": -0.064,
+    "y": -0.511,
+    "s": "Regulares",
+    "id": 368,
+    "c": "Pablo Palma"
+   },
+   {
+    "x": -0.76,
+    "y": 0.137,
+    "s": "Regulares",
+    "id": 370,
+    "c": "Ricardo Álava"
+   },
+   {
+    "x": 0.062,
+    "y": -0.398,
+    "s": "Regulares",
+    "id": 371,
+    "c": "Jorge Basurto"
+   },
+   {
+    "x": -1.168,
+    "y": 0.873,
+    "s": "Perdidos",
+    "id": 372,
+    "c": "Pablo Álava"
+   },
+   {
+    "x": -1.784,
+    "y": -0.379,
+    "s": "En riesgo",
+    "id": 373,
+    "c": "Jonathan Mieles"
+   },
+   {
+    "x": -0.322,
+    "y": -0.755,
+    "s": "Regulares",
+    "id": 374,
+    "c": "Ricardo Mendoza"
+   },
+   {
+    "x": -1.353,
+    "y": 0.957,
+    "s": "Perdidos",
+    "id": 375,
+    "c": "Steven Pazmiño"
+   },
+   {
+    "x": 1.071,
+    "y": -0.021,
+    "s": "Regulares",
+    "id": 376,
+    "c": "Adrián Vera"
+   },
+   {
+    "x": -1.204,
+    "y": -1.437,
+    "s": "En riesgo",
+    "id": 377,
+    "c": "Byron Pérez"
+   },
+   {
+    "x": -0.75,
+    "y": 0.978,
+    "s": "Perdidos",
+    "id": 378,
+    "c": "Wilson Álava"
+   },
+   {
+    "x": 1.334,
+    "y": 0.131,
+    "s": "Regulares",
+    "id": 379,
+    "c": "José Giler"
+   },
+   {
+    "x": 3.055,
+    "y": 0.455,
+    "s": "Leales VIP",
+    "id": 380,
+    "c": "Byron Zambrano"
+   },
+   {
+    "x": 0.291,
+    "y": -0.395,
+    "s": "Regulares",
+    "id": 381,
+    "c": "Fernando Párraga"
+   },
+   {
+    "x": 0.602,
+    "y": -0.019,
+    "s": "Regulares",
+    "id": 382,
+    "c": "Byron Intriago"
+   },
+   {
+    "x": -1.111,
+    "y": -1.079,
+    "s": "En riesgo",
+    "id": 383,
+    "c": "Josué Villamar"
+   },
+   {
+    "x": -1.031,
+    "y": 0.693,
+    "s": "Perdidos",
+    "id": 384,
+    "c": "Nicolás Álava"
+   },
+   {
+    "x": 0.041,
+    "y": -0.383,
+    "s": "Regulares",
+    "id": 385,
+    "c": "Bryan Villamar"
+   },
+   {
+    "x": -0.711,
+    "y": -0.594,
+    "s": "Regulares",
+    "id": 386,
+    "c": "Adrián Chávez"
+   },
+   {
+    "x": 0.293,
+    "y": -0.269,
+    "s": "Regulares",
+    "id": 387,
+    "c": "Manuel López"
+   },
+   {
+    "x": -1.154,
+    "y": -1.504,
+    "s": "En riesgo",
+    "id": 388,
+    "c": "Adrián Cárdenas"
+   },
+   {
+    "x": 1.342,
+    "y": 0.107,
+    "s": "Regulares",
+    "id": 389,
+    "c": "Byron Chávez"
+   },
+   {
+    "x": 0.92,
+    "y": 0.064,
+    "s": "Regulares",
+    "id": 390,
+    "c": "Ángel Zevallos"
+   },
+   {
+    "x": 4.75,
+    "y": 0.487,
+    "s": "Leales VIP",
+    "id": 391,
+    "c": "Ángel Chávez"
+   },
+   {
+    "x": -0.361,
+    "y": 0.752,
+    "s": "Regulares",
+    "id": 392,
+    "c": "Bryan López"
+   },
+   {
+    "x": 0.372,
+    "y": -0.138,
+    "s": "Regulares",
+    "id": 393,
+    "c": "Emilio Vélez"
+   },
+   {
+    "x": -1.433,
+    "y": 0.266,
+    "s": "Perdidos",
+    "id": 394,
+    "c": "Adrián Moreira"
+   },
+   {
+    "x": -0.062,
+    "y": -0.32,
+    "s": "Regulares",
+    "id": 395,
+    "c": "Kevin Cárdenas"
+   },
+   {
+    "x": -1.36,
+    "y": -1.362,
+    "s": "En riesgo",
+    "id": 396,
+    "c": "Jonathan Barreiro"
+   },
+   {
+    "x": -1.618,
+    "y": -2.132,
+    "s": "En riesgo",
+    "id": 397,
+    "c": "Roberto Villamar"
+   },
+   {
+    "x": -0.225,
+    "y": 1.522,
+    "s": "Perdidos",
+    "id": 398,
+    "c": "Alejandro Basurto"
+   },
+   {
+    "x": -1.312,
+    "y": 0.859,
+    "s": "Perdidos",
+    "id": 399,
+    "c": "Eduardo López"
+   },
+   {
+    "x": -1.025,
+    "y": 0.584,
+    "s": "Perdidos",
+    "id": 400,
+    "c": "Eduardo Cabrera"
+   },
+   {
+    "x": 1.714,
+    "y": 0.12,
+    "s": "Regulares",
+    "id": 401,
+    "c": "Henry Mendoza"
+   },
+   {
+    "x": 0.021,
+    "y": -0.394,
+    "s": "Regulares",
+    "id": 402,
+    "c": "Wilson Mendoza"
+   },
+   {
+    "x": 1.108,
+    "y": 0.016,
+    "s": "Regulares",
+    "id": 403,
+    "c": "Wilson Cárdenas"
+   },
+   {
+    "x": -1.341,
+    "y": 0.847,
+    "s": "Perdidos",
+    "id": 404,
+    "c": "Mateo Santana"
+   },
+   {
+    "x": 1.951,
+    "y": 0.345,
+    "s": "Leales VIP",
+    "id": 405,
+    "c": "Emilio Rodríguez"
+   },
+   {
+    "x": -0.361,
+    "y": -0.75,
+    "s": "Regulares",
+    "id": 406,
+    "c": "Alejandro Macías"
+   },
+   {
+    "x": -1.293,
+    "y": 0.827,
+    "s": "Perdidos",
+    "id": 407,
+    "c": "Jorge García"
+   },
+   {
+    "x": 1.257,
+    "y": 0.206,
+    "s": "Regulares",
+    "id": 408,
+    "c": "Bryan García"
+   },
+   {
+    "x": -1.259,
+    "y": 0.82,
+    "s": "Perdidos",
+    "id": 409,
+    "c": "Ricardo Rodríguez"
+   },
+   {
+    "x": 0.32,
+    "y": -0.191,
+    "s": "Regulares",
+    "id": 410,
+    "c": "Josué Cevallos"
+   },
+   {
+    "x": -1.317,
+    "y": 0.811,
+    "s": "Perdidos",
+    "id": 411,
+    "c": "Wilson Ponce"
+   },
+   {
+    "x": -2.047,
+    "y": -2.145,
+    "s": "En riesgo",
+    "id": 412,
+    "c": "Washington Pincay"
+   },
+   {
+    "x": 0.831,
+    "y": 0.135,
+    "s": "Regulares",
+    "id": 413,
+    "c": "Francisco Chávez"
+   },
+   {
+    "x": -0.141,
+    "y": -0.431,
+    "s": "Regulares",
+    "id": 414,
+    "c": "Francisco Rivas"
+   },
+   {
+    "x": 0.355,
+    "y": -0.213,
+    "s": "Regulares",
+    "id": 415,
+    "c": "Pedro Reyes"
+   },
+   {
+    "x": -1.45,
+    "y": -1.505,
+    "s": "En riesgo",
+    "id": 416,
+    "c": "Santiago Loor"
+   },
+   {
+    "x": -0.264,
+    "y": -0.63,
+    "s": "Regulares",
+    "id": 417,
+    "c": "Anthony Mieles"
+   },
+   {
+    "x": -1.09,
+    "y": -1.248,
+    "s": "En riesgo",
+    "id": 418,
+    "c": "Roberto Salazar"
+   },
+   {
+    "x": -0.029,
+    "y": -0.333,
+    "s": "Regulares",
+    "id": 419,
+    "c": "David Reyes"
+   },
+   {
+    "x": -1.301,
+    "y": 0.76,
+    "s": "Perdidos",
+    "id": 420,
+    "c": "Roberto Bravo"
+   },
+   {
+    "x": -1.533,
+    "y": -1.924,
+    "s": "En riesgo",
+    "id": 421,
+    "c": "Emilio Macías"
+   },
+   {
+    "x": 2.124,
+    "y": 0.328,
+    "s": "Leales VIP",
+    "id": 423,
+    "c": "Pedro Vélez"
+   },
+   {
+    "x": 0.326,
+    "y": -0.269,
+    "s": "Regulares",
+    "id": 424,
+    "c": "Fernando Santana"
+   },
+   {
+    "x": -0.264,
+    "y": -0.558,
+    "s": "Regulares",
+    "id": 425,
+    "c": "Luis Macías"
+   },
+   {
+    "x": -1.437,
+    "y": -1.649,
+    "s": "En riesgo",
+    "id": 426,
+    "c": "Francisco Loor"
+   },
+   {
+    "x": -1.261,
+    "y": 0.749,
+    "s": "Perdidos",
+    "id": 427,
+    "c": "Pedro Basurto"
+   },
+   {
+    "x": -0.455,
+    "y": -0.58,
+    "s": "Regulares",
+    "id": 428,
+    "c": "Kevin Salazar"
+   },
+   {
+    "x": -1.249,
+    "y": 0.741,
+    "s": "Perdidos",
+    "id": 429,
+    "c": "Esteban García"
+   },
+   {
+    "x": 0.903,
+    "y": 0.172,
+    "s": "Regulares",
+    "id": 430,
+    "c": "David Mera"
+   },
+   {
+    "x": 0.267,
+    "y": -0.189,
+    "s": "Regulares",
+    "id": 431,
+    "c": "Javier Quijije"
+   },
+   {
+    "x": -0.392,
+    "y": -0.502,
+    "s": "Regulares",
+    "id": 432,
+    "c": "Luis Vélez"
+   },
+   {
+    "x": -1.184,
+    "y": -0.024,
+    "s": "Perdidos",
+    "id": 433,
+    "c": "Marco Cevallos"
+   },
+   {
+    "x": 0.004,
+    "y": -0.317,
+    "s": "Regulares",
+    "id": 434,
+    "c": "Francisco Burgos"
+   },
+   {
+    "x": 2.367,
+    "y": 0.302,
+    "s": "Leales VIP",
+    "id": 435,
+    "c": "Carlos Bravo"
+   },
+   {
+    "x": -1.486,
+    "y": -2.007,
+    "s": "En riesgo",
+    "id": 436,
+    "c": "Kevin Reyes"
+   },
+   {
+    "x": -0.793,
+    "y": -0.348,
+    "s": "Regulares",
+    "id": 437,
+    "c": "Anthony Navarrete"
+   },
+   {
+    "x": -0.68,
+    "y": 0.197,
+    "s": "Regulares",
+    "id": 438,
+    "c": "Kevin Pincay"
+   },
+   {
+    "x": -1.243,
+    "y": 0.702,
+    "s": "Perdidos",
+    "id": 439,
+    "c": "Gabriel Muñoz"
+   },
+   {
+    "x": 0.699,
+    "y": -0.03,
+    "s": "Regulares",
+    "id": 440,
+    "c": "Jorge Zevallos"
+   },
+   {
+    "x": -1.215,
+    "y": 0.667,
+    "s": "Perdidos",
+    "id": 441,
+    "c": "Ángel Intriago"
+   },
+   {
+    "x": -0.213,
+    "y": -0.669,
+    "s": "Regulares",
+    "id": 442,
+    "c": "Henry Santana"
+   },
+   {
+    "x": -1.263,
+    "y": 0.678,
+    "s": "Perdidos",
+    "id": 443,
+    "c": "Daniel García"
+   },
+   {
+    "x": 2.246,
+    "y": 0.409,
+    "s": "Leales VIP",
+    "id": 444,
+    "c": "Pablo Mera"
+   },
+   {
+    "x": 0.154,
+    "y": -0.072,
+    "s": "Regulares",
+    "id": 445,
+    "c": "Sebastián Santana"
+   },
+   {
+    "x": 1.936,
+    "y": 0.402,
+    "s": "Leales VIP",
+    "id": 446,
+    "c": "Roberto Mendoza"
+   },
+   {
+    "x": -1.242,
+    "y": 0.666,
+    "s": "Perdidos",
+    "id": 447,
+    "c": "Emilio Bravo"
+   },
+   {
+    "x": -1.186,
+    "y": -1.311,
+    "s": "En riesgo",
+    "id": 448,
+    "c": "Jorge Quijije"
+   },
+   {
+    "x": -0.919,
+    "y": -0.872,
+    "s": "En riesgo",
+    "id": 449,
+    "c": "Henry García"
+   },
+   {
+    "x": 1.102,
+    "y": 0.112,
+    "s": "Regulares",
+    "id": 450,
+    "c": "Francisco Basurto"
+   },
+   {
+    "x": -1.214,
+    "y": 0.631,
+    "s": "Perdidos",
+    "id": 451,
+    "c": "Nicolás Vera"
+   },
+   {
+    "x": -1.457,
+    "y": -1.95,
+    "s": "En riesgo",
+    "id": 452,
+    "c": "Roberto Pérez"
+   },
+   {
+    "x": 0.088,
+    "y": -0.201,
+    "s": "Regulares",
+    "id": 453,
+    "c": "Jorge Cabrera"
+   },
+   {
+    "x": -1.196,
+    "y": 0.592,
+    "s": "Perdidos",
+    "id": 454,
+    "c": "Javier Cabrera"
+   },
+   {
+    "x": -1.223,
+    "y": 0.592,
+    "s": "Perdidos",
+    "id": 455,
+    "c": "Andrés Loor"
+   },
+   {
+    "x": -0.037,
+    "y": -0.21,
+    "s": "Regulares",
+    "id": 456,
+    "c": "Henry Anchundia"
+   },
+   {
+    "x": -1.171,
+    "y": 0.564,
+    "s": "Perdidos",
+    "id": 457,
+    "c": "Jorge Salazar"
+   },
+   {
+    "x": -1.206,
+    "y": 0.572,
+    "s": "Perdidos",
+    "id": 458,
+    "c": "Cristian Rivas"
+   },
+   {
+    "x": -0.06,
+    "y": -0.221,
+    "s": "Regulares",
+    "id": 459,
+    "c": "Carlos Palma"
+   },
+   {
+    "x": 0.905,
+    "y": 0.217,
+    "s": "Regulares",
+    "id": 460,
+    "c": "Adrián Solórzano"
+   },
+   {
+    "x": 0.209,
+    "y": -0.169,
+    "s": "Regulares",
+    "id": 461,
+    "c": "David Delgado"
+   },
+   {
+    "x": -0.133,
+    "y": -0.154,
+    "s": "Regulares",
+    "id": 462,
+    "c": "Fernando Cedeño"
+   },
+   {
+    "x": 0.71,
+    "y": 0.135,
+    "s": "Regulares",
+    "id": 463,
+    "c": "Fernando Solórzano"
+   },
+   {
+    "x": 1.015,
+    "y": 0.186,
+    "s": "Regulares",
+    "id": 464,
+    "c": "Pedro García"
+   },
+   {
+    "x": 0.166,
+    "y": -0.026,
+    "s": "Regulares",
+    "id": 465,
+    "c": "Francisco Moreira"
+   },
+   {
+    "x": 0.027,
+    "y": -0.372,
+    "s": "Regulares",
+    "id": 466,
+    "c": "Emilio Moreira"
+   },
+   {
+    "x": -0.337,
+    "y": -0.166,
+    "s": "Regulares",
+    "id": 467,
+    "c": "Adrián Macías"
+   },
+   {
+    "x": -1.197,
+    "y": 0.537,
+    "s": "Perdidos",
+    "id": 469,
+    "c": "Pablo Quijije"
+   },
+   {
+    "x": -1.376,
+    "y": -1.08,
+    "s": "En riesgo",
+    "id": 470,
+    "c": "Fernando Castro"
+   },
+   {
+    "x": -0.002,
+    "y": -0.097,
+    "s": "Regulares",
+    "id": 471,
+    "c": "Santiago Alcívar"
+   },
+   {
+    "x": 0.218,
+    "y": 0.011,
+    "s": "Regulares",
+    "id": 472,
+    "c": "Kevin Alcívar"
+   },
+   {
+    "x": 0.683,
+    "y": 0.158,
+    "s": "Regulares",
+    "id": 473,
+    "c": "Eduardo Quijije"
+   },
+   {
+    "x": -1.175,
+    "y": 0.49,
+    "s": "Perdidos",
+    "id": 474,
+    "c": "Manuel Ponce"
+   },
+   {
+    "x": -1.154,
+    "y": 0.502,
+    "s": "Perdidos",
+    "id": 475,
+    "c": "Jorge Ponce"
+   },
+   {
+    "x": -1.012,
+    "y": -0.787,
+    "s": "En riesgo",
+    "id": 476,
+    "c": "Byron Vera"
+   },
+   {
+    "x": -0.729,
+    "y": -0.681,
+    "s": "Regulares",
+    "id": 477,
+    "c": "Ricardo Santana"
+   },
+   {
+    "x": -1.165,
+    "y": 0.502,
+    "s": "Perdidos",
+    "id": 478,
+    "c": "Manuel Mera"
+   },
+   {
+    "x": 2.141,
+    "y": 0.412,
+    "s": "Leales VIP",
+    "id": 479,
+    "c": "Andrés Vera"
+   },
+   {
+    "x": -0.01,
+    "y": 0.065,
+    "s": "Regulares",
+    "id": 480,
+    "c": "Nicolás Solórzano"
+   },
+   {
+    "x": -0.234,
+    "y": -0.454,
+    "s": "Regulares",
+    "id": 481,
+    "c": "Adrián Rodríguez"
+   },
+   {
+    "x": -1.475,
+    "y": -1.509,
+    "s": "En riesgo",
+    "id": 482,
+    "c": "Steven Pincay"
+   },
+   {
+    "x": -0.971,
+    "y": -0.147,
+    "s": "Regulares",
+    "id": 483,
+    "c": "Adrián Tuárez"
+   },
+   {
+    "x": -1.581,
+    "y": -1.719,
+    "s": "En riesgo",
+    "id": 484,
+    "c": "Javier Zambrano"
+   },
+   {
+    "x": -1.008,
+    "y": -1.152,
+    "s": "En riesgo",
+    "id": 485,
+    "c": "Pedro Macías"
+   },
+   {
+    "x": -1.114,
+    "y": 0.407,
+    "s": "Perdidos",
+    "id": 486,
+    "c": "Santiago Delgado"
+   },
+   {
+    "x": 0.806,
+    "y": 0.301,
+    "s": "Regulares",
+    "id": 487,
+    "c": "David Santana"
+   },
+   {
+    "x": -1.919,
+    "y": -2.479,
+    "s": "En riesgo",
+    "id": 488,
+    "c": "Nicolás Molina"
+   },
+   {
+    "x": -0.978,
+    "y": -1.351,
+    "s": "En riesgo",
+    "id": 489,
+    "c": "Washington Castro"
+   },
+   {
+    "x": -1.408,
+    "y": -1.579,
+    "s": "En riesgo",
+    "id": 490,
+    "c": "Cristian Castro"
+   },
+   {
+    "x": 1.588,
+    "y": 0.387,
+    "s": "Regulares",
+    "id": 491,
+    "c": "Luis Santana"
+   },
+   {
+    "x": -0.518,
+    "y": -0.607,
+    "s": "Regulares",
+    "id": 492,
+    "c": "Emilio Mieles"
+   },
+   {
+    "x": -1.004,
+    "y": -1.166,
+    "s": "En riesgo",
+    "id": 493,
+    "c": "Nicolás Vélez"
+   },
+   {
+    "x": -1.678,
+    "y": -2.314,
+    "s": "En riesgo",
+    "id": 495,
+    "c": "Wilson Reyes"
+   },
+   {
+    "x": -1.461,
+    "y": -1.645,
+    "s": "En riesgo",
+    "id": 496,
+    "c": "Manuel Pincay"
+   },
+   {
+    "x": -0.261,
+    "y": -0.166,
+    "s": "Regulares",
+    "id": 497,
+    "c": "Cristian Vélez"
+   },
+   {
+    "x": -1.006,
+    "y": -1.124,
+    "s": "En riesgo",
+    "id": 498,
+    "c": "Jonathan Castro"
+   },
+   {
+    "x": 0.407,
+    "y": 0.002,
+    "s": "Regulares",
+    "id": 499,
+    "c": "Sebastián Zamora"
+   },
+   {
+    "x": -0.969,
+    "y": 0.117,
+    "s": "Regulares",
+    "id": 500,
+    "c": "Henry Reyes"
+   },
+   {
+    "x": 0.809,
+    "y": 0.254,
+    "s": "Regulares",
+    "id": 501,
+    "c": "Pablo Mendoza"
+   },
+   {
+    "x": -0.084,
+    "y": -0.254,
+    "s": "Regulares",
+    "id": 502,
+    "c": "Manuel Mendoza"
+   },
+   {
+    "x": -0.849,
+    "y": -1.024,
+    "s": "En riesgo",
+    "id": 503,
+    "c": "Cristian Molina"
+   },
+   {
+    "x": -1.241,
+    "y": -1.284,
+    "s": "En riesgo",
+    "id": 504,
+    "c": "Cristian Santana"
+   },
+   {
+    "x": -1.869,
+    "y": -1.808,
+    "s": "En riesgo",
+    "id": 505,
+    "c": "Wilson Pérez"
+   },
+   {
+    "x": 0.011,
+    "y": -0.106,
+    "s": "Regulares",
+    "id": 506,
+    "c": "Eduardo Mieles"
+   },
+   {
+    "x": -0.536,
+    "y": -0.379,
+    "s": "Regulares",
+    "id": 507,
+    "c": "Alejandro Zevallos"
+   },
+   {
+    "x": -1.917,
+    "y": -2.01,
+    "s": "En riesgo",
+    "id": 508,
+    "c": "Pedro Muñoz"
+   },
+   {
+    "x": -1.041,
+    "y": 0.266,
+    "s": "Regulares",
+    "id": 509,
+    "c": "Bryan Barreiro"
+   },
+   {
+    "x": -0.427,
+    "y": -0.452,
+    "s": "Regulares",
+    "id": 510,
+    "c": "Byron Álava"
+   },
+   {
+    "x": 0.029,
+    "y": 0.02,
+    "s": "Regulares",
+    "id": 511,
+    "c": "David Mieles"
+   },
+   {
+    "x": -0.55,
+    "y": 0.4,
+    "s": "Regulares",
+    "id": 512,
+    "c": "Daniel Pazmiño"
+   },
+   {
+    "x": -0.281,
+    "y": 0.027,
+    "s": "Regulares",
+    "id": 514,
+    "c": "Fernando Zevallos"
+   },
+   {
+    "x": -0.072,
+    "y": -0.222,
+    "s": "Regulares",
+    "id": 515,
+    "c": "Adrián Villamar"
+   },
+   {
+    "x": -1.034,
+    "y": 0.219,
+    "s": "Regulares",
+    "id": 516,
+    "c": "Fernando Quijije"
+   },
+   {
+    "x": -0.204,
+    "y": -0.083,
+    "s": "Regulares",
+    "id": 517,
+    "c": "Santiago Navarrete"
+   },
+   {
+    "x": -0.098,
+    "y": -0.039,
+    "s": "Regulares",
+    "id": 518,
+    "c": "Carlos Vera"
+   },
+   {
+    "x": -1.073,
+    "y": -1.078,
+    "s": "En riesgo",
+    "id": 519,
+    "c": "Diego Pérez"
+   },
+   {
+    "x": 0.694,
+    "y": 0.326,
+    "s": "Regulares",
+    "id": 520,
+    "c": "Byron Burgos"
+   },
+   {
+    "x": -1.226,
+    "y": -1.394,
+    "s": "En riesgo",
+    "id": 521,
+    "c": "Josué Cedeño"
+   },
+   {
+    "x": -0.839,
+    "y": -0.445,
+    "s": "Regulares",
+    "id": 522,
+    "c": "Pedro Pazmiño"
+   },
+   {
+    "x": -1.126,
+    "y": -1.246,
+    "s": "En riesgo",
+    "id": 523,
+    "c": "Ángel Pérez"
+   },
+   {
+    "x": 0.919,
+    "y": 0.258,
+    "s": "Regulares",
+    "id": 524,
+    "c": "Washington Cárdenas"
+   },
+   {
+    "x": -0.457,
+    "y": -0.473,
+    "s": "Regulares",
+    "id": 525,
+    "c": "Jonathan Rivas"
+   },
+   {
+    "x": -0.136,
+    "y": 0.028,
+    "s": "Regulares",
+    "id": 526,
+    "c": "Bryan Delgado"
+   },
+   {
+    "x": -0.118,
+    "y": -0.037,
+    "s": "Regulares",
+    "id": 527,
+    "c": "Sebastián Solórzano"
+   },
+   {
+    "x": 0.493,
+    "y": 0.165,
+    "s": "Regulares",
+    "id": 528,
+    "c": "Washington Macías"
+   },
+   {
+    "x": -1.686,
+    "y": -1.723,
+    "s": "En riesgo",
+    "id": 529,
+    "c": "Emilio Loor"
+   },
+   {
+    "x": -0.769,
+    "y": -0.592,
+    "s": "Regulares",
+    "id": 530,
+    "c": "Manuel Tuárez"
+   },
+   {
+    "x": -1.685,
+    "y": -1.649,
+    "s": "En riesgo",
+    "id": 531,
+    "c": "Manuel Giler"
+   },
+   {
+    "x": -0.978,
+    "y": 0.156,
+    "s": "Regulares",
+    "id": 532,
+    "c": "Daniel Vera"
+   },
+   {
+    "x": -1.928,
+    "y": -2.248,
+    "s": "En riesgo",
+    "id": 533,
+    "c": "Roberto Cárdenas"
+   },
+   {
+    "x": -1.625,
+    "y": -1.587,
+    "s": "En riesgo",
+    "id": 534,
+    "c": "Andrés Moreira"
+   },
+   {
+    "x": -0.421,
+    "y": -0.361,
+    "s": "Regulares",
+    "id": 535,
+    "c": "Carlos González"
+   },
+   {
+    "x": -1.398,
+    "y": -1.14,
+    "s": "En riesgo",
+    "id": 536,
+    "c": "Cristian Mendoza"
+   },
+   {
+    "x": 0.796,
+    "y": 0.348,
+    "s": "Regulares",
+    "id": 537,
+    "c": "Santiago Palma"
+   },
+   {
+    "x": -0.999,
+    "y": 0.109,
+    "s": "Regulares",
+    "id": 538,
+    "c": "Steven Reyes"
+   },
+   {
+    "x": 0.32,
+    "y": 0.175,
+    "s": "Regulares",
+    "id": 539,
+    "c": "Emilio Párraga"
+   },
+   {
+    "x": -0.549,
+    "y": 0.189,
+    "s": "Regulares",
+    "id": 540,
+    "c": "Esteban Bravo"
+   },
+   {
+    "x": -0.955,
+    "y": 0.098,
+    "s": "Regulares",
+    "id": 541,
+    "c": "Santiago Macías"
+   },
+   {
+    "x": 0.638,
+    "y": 0.299,
+    "s": "Regulares",
+    "id": 542,
+    "c": "Josué Palma"
+   },
+   {
+    "x": -0.472,
+    "y": -0.255,
+    "s": "Regulares",
+    "id": 544,
+    "c": "Henry Rivas"
+   },
+   {
+    "x": -0.788,
+    "y": -0.869,
+    "s": "En riesgo",
+    "id": 545,
+    "c": "Byron Zevallos"
+   },
+   {
+    "x": -1.959,
+    "y": -2.467,
+    "s": "En riesgo",
+    "id": 546,
+    "c": "Manuel Rodríguez"
+   },
+   {
+    "x": -1.991,
+    "y": -2.507,
+    "s": "En riesgo",
+    "id": 547,
+    "c": "Kevin Palma"
+   },
+   {
+    "x": -1.558,
+    "y": -1.619,
+    "s": "En riesgo",
+    "id": 548,
+    "c": "Esteban Vélez"
+   },
+   {
+    "x": -0.966,
+    "y": -0.87,
+    "s": "En riesgo",
+    "id": 549,
+    "c": "Jonathan Bravo"
+   },
+   {
+    "x": 0.11,
+    "y": 0.102,
+    "s": "Regulares",
+    "id": 550,
+    "c": "Anthony Álava"
+   },
+   {
+    "x": 0.017,
+    "y": 0.098,
+    "s": "Regulares",
+    "id": 551,
+    "c": "Francisco Castro"
+   },
+   {
+    "x": -0.521,
+    "y": -0.42,
+    "s": "Regulares",
+    "id": 552,
+    "c": "Fernando Chávez"
+   },
+   {
+    "x": -0.853,
+    "y": -0.811,
+    "s": "Regulares",
+    "id": 553,
+    "c": "Jonathan Cedeño"
+   },
+   {
+    "x": -0.751,
+    "y": -0.493,
+    "s": "Regulares",
+    "id": 554,
+    "c": "Kevin López"
+   },
+   {
+    "x": -0.122,
+    "y": 0.236,
+    "s": "Regulares",
+    "id": 555,
+    "c": "Josué González"
+   },
+   {
+    "x": -1.098,
+    "y": -0.768,
+    "s": "En riesgo",
+    "id": 556,
+    "c": "Josué Muñoz"
+   },
+   {
+    "x": -0.455,
+    "y": -0.083,
+    "s": "Regulares",
+    "id": 557,
+    "c": "Gabriel Párraga"
+   },
+   {
+    "x": -0.975,
+    "y": 0.058,
+    "s": "Regulares",
+    "id": 558,
+    "c": "Ángel Pincay"
+   },
+   {
+    "x": 0.324,
+    "y": 0.304,
+    "s": "Regulares",
+    "id": 559,
+    "c": "Bryan Párraga"
+   },
+   {
+    "x": -0.621,
+    "y": 0.239,
+    "s": "Regulares",
+    "id": 560,
+    "c": "Daniel Palma"
+   },
+   {
+    "x": 0.045,
+    "y": 0.074,
+    "s": "Regulares",
+    "id": 561,
+    "c": "Miguel Mendoza"
+   },
+   {
+    "x": -1.39,
+    "y": -1.371,
+    "s": "En riesgo",
+    "id": 562,
+    "c": "Esteban Vera"
+   },
+   {
+    "x": -0.924,
+    "y": 0.015,
+    "s": "Regulares",
+    "id": 563,
+    "c": "Washington Alcívar"
+   },
+   {
+    "x": -0.465,
+    "y": -0.138,
+    "s": "Regulares",
+    "id": 564,
+    "c": "Marco Cabrera"
+   },
+   {
+    "x": -0.717,
+    "y": -0.652,
+    "s": "Regulares",
+    "id": 565,
+    "c": "David Palma"
+   },
+   {
+    "x": -0.595,
+    "y": -0.24,
+    "s": "Regulares",
+    "id": 566,
+    "c": "Byron Castro"
+   },
+   {
+    "x": -0.921,
+    "y": -0.001,
+    "s": "Regulares",
+    "id": 567,
+    "c": "Luis Chávez"
+   },
+   {
+    "x": -0.268,
+    "y": -0.254,
+    "s": "Regulares",
+    "id": 568,
+    "c": "Francisco Pincay"
+   },
+   {
+    "x": -0.085,
+    "y": -0.072,
+    "s": "Regulares",
+    "id": 569,
+    "c": "Nicolás Anchundia"
+   },
+   {
+    "x": -0.058,
+    "y": 0.125,
+    "s": "Regulares",
+    "id": 570,
+    "c": "Manuel Alcívar"
+   },
+   {
+    "x": 0.477,
+    "y": 0.361,
+    "s": "Regulares",
+    "id": 571,
+    "c": "Henry Muñoz"
+   },
+   {
+    "x": -0.656,
+    "y": -0.629,
+    "s": "Regulares",
+    "id": 572,
+    "c": "Alejandro Molina"
+   },
+   {
+    "x": -1.15,
+    "y": -1.045,
+    "s": "En riesgo",
+    "id": 573,
+    "c": "Mateo Molina"
+   },
+   {
+    "x": -0.608,
+    "y": -0.326,
+    "s": "Regulares",
+    "id": 574,
+    "c": "Adrián Castro"
+   },
+   {
+    "x": -0.389,
+    "y": -0.193,
+    "s": "Regulares",
+    "id": 575,
+    "c": "Gabriel Cevallos"
+   },
+   {
+    "x": 0.215,
+    "y": 0.191,
+    "s": "Regulares",
+    "id": 576,
+    "c": "Josué Zambrano"
+   },
+   {
+    "x": -1.143,
+    "y": -1.002,
+    "s": "En riesgo",
+    "id": 577,
+    "c": "Kevin González"
+   },
+   {
+    "x": -0.903,
+    "y": -0.064,
+    "s": "Regulares",
+    "id": 578,
+    "c": "Bryan Cevallos"
+   },
+   {
+    "x": -0.519,
+    "y": -0.086,
+    "s": "Regulares",
+    "id": 579,
+    "c": "Miguel Zamora"
+   },
+   {
+    "x": -0.892,
+    "y": -0.056,
+    "s": "Regulares",
+    "id": 580,
+    "c": "Fernando Mendoza"
+   },
+   {
+    "x": -0.507,
+    "y": -0.144,
+    "s": "Regulares",
+    "id": 581,
+    "c": "Henry Bravo"
+   },
+   {
+    "x": -1.127,
+    "y": -0.964,
+    "s": "En riesgo",
+    "id": 582,
+    "c": "Carlos Intriago"
+   },
+   {
+    "x": -0.892,
+    "y": -0.087,
+    "s": "Regulares",
+    "id": 584,
+    "c": "Nicolás Muñoz"
+   },
+   {
+    "x": -0.566,
+    "y": -0.396,
+    "s": "Regulares",
+    "id": 585,
+    "c": "Sebastián Basurto"
+   },
+   {
+    "x": -0.631,
+    "y": -0.004,
+    "s": "Regulares",
+    "id": 586,
+    "c": "Kevin Álava"
+   },
+   {
+    "x": -0.054,
+    "y": 0.192,
+    "s": "Regulares",
+    "id": 587,
+    "c": "Manuel Moreira"
+   },
+   {
+    "x": -0.639,
+    "y": -0.058,
+    "s": "Regulares",
+    "id": 588,
+    "c": "Byron Solórzano"
+   },
+   {
+    "x": -0.205,
+    "y": 0.151,
+    "s": "Regulares",
+    "id": 589,
+    "c": "Kevin Ponce"
+   },
+   {
+    "x": -0.61,
+    "y": -0.028,
+    "s": "Regulares",
+    "id": 590,
+    "c": "Andrés Salazar"
+   },
+   {
+    "x": -1.068,
+    "y": -0.995,
+    "s": "En riesgo",
+    "id": 591,
+    "c": "Ángel Barreiro"
+   },
+   {
+    "x": -0.833,
+    "y": -0.158,
+    "s": "Regulares",
+    "id": 592,
+    "c": "Ricardo Párraga"
+   },
+   {
+    "x": -0.786,
+    "y": -0.378,
+    "s": "Regulares",
+    "id": 593,
+    "c": "Adrián Zamora"
+   },
+   {
+    "x": -0.833,
+    "y": -0.158,
+    "s": "Regulares",
+    "id": 594,
+    "c": "Cristian González"
+   },
+   {
+    "x": -0.696,
+    "y": -0.253,
+    "s": "Regulares",
+    "id": 595,
+    "c": "Miguel Loor"
+   },
+   {
+    "x": -0.185,
+    "y": 0.067,
+    "s": "Regulares",
+    "id": 596,
+    "c": "Diego Zevallos"
+   },
+   {
+    "x": -0.858,
+    "y": -0.177,
+    "s": "Regulares",
+    "id": 597,
+    "c": "Miguel Delgado"
+   },
+   {
+    "x": -0.324,
+    "y": 0.038,
+    "s": "Regulares",
+    "id": 598,
+    "c": "Anthony Cevallos"
+   },
+   {
+    "x": -0.67,
+    "y": -0.246,
+    "s": "Regulares",
+    "id": 599,
+    "c": "Henry Alcívar"
+   },
+   {
+    "x": -0.457,
+    "y": -0.035,
+    "s": "Regulares",
+    "id": 600,
+    "c": "Emilio Basurto"
+   }
+  ],
+  "varianza_pca": [
+   0.633,
+   0.237
+  ]
+ },
+ "abandono": {
+  "horizonte_dias": 60,
+  "fecha_corte": "2026-10-11",
+  "fecha_fin": "2026-12-10",
+  "definicion": "Abandono = el cliente NO registra ninguna atención en los 60 días posteriores al corte (2026-10-11). Las variables se calculan solo con datos hasta el corte.",
+  "n_total": 567,
+  "n_train": 425,
+  "n_test": 142,
+  "pct_abandono": 36.7,
+  "validacion": "Hold-out estratificado 75/25 + validación cruzada estratificada de 5 folds con GridSearchCV (métrica: ROC-AUC).",
+  "comparacion": [
+   {
+    "modelo": "Regresión logística",
+    "parametros": {
+     "C": 0.01
+    },
+    "cv_auc": 0.9387,
+    "cv_auc_std": 0.0252,
+    "cv_f1": 0.8071,
+    "test_auc": 0.9464,
+    "test_f1": 0.8515,
+    "combinaciones": 4
+   },
+   {
+    "modelo": "Árbol de decisión",
+    "parametros": {
+     "max_depth": 4,
+     "min_samples_leaf": 5
+    },
+    "cv_auc": 0.9273,
+    "cv_auc_std": 0.0289,
+    "cv_f1": 0.8057,
+    "test_auc": 0.9296,
+    "test_f1": 0.8302,
+    "combinaciones": 12
+   },
+   {
+    "modelo": "Random Forest",
+    "parametros": {
+     "max_depth": 3,
+     "max_features": "sqrt",
+     "min_samples_leaf": 8
+    },
+    "cv_auc": 0.9439,
+    "cv_auc_std": 0.0153,
+    "cv_f1": 0.8191,
+    "test_auc": 0.9459,
+    "test_f1": 0.8696,
+    "combinaciones": 12
+   }
+  ],
+  "mejor_modelo": "Random Forest",
+  "metricas_test": {
+   "accuracy": 0.9155,
+   "precision": 1.0,
+   "recall": 0.7692,
+   "f1": 0.8696,
+   "roc_auc": 0.9459,
+   "pr_auc": 0.9428,
+   "matriz": [
+    [
+     90,
+     0
+    ],
+    [
+     12,
+     40
+    ]
+   ]
+  },
+  "auc_train": 0.9655,
+  "baseline_accuracy": 0.6338,
+  "roc": {
+   "fpr": [
+    0.0,
+    0.0,
+    0.0,
+    0.0222,
+    0.0222,
+    0.0444,
+    0.0444,
+    0.0556,
+    0.0556,
+    0.2556,
+    0.2556,
+    0.2667,
+    0.2667,
+    0.3333,
+    0.3333,
+    0.5333,
+    0.5333,
+    0.8333,
+    0.8333,
+    1.0
+   ],
+   "tpr": [
+    0.0,
+    0.0192,
+    0.7692,
+    0.7692,
+    0.7885,
+    0.7885,
+    0.8654,
+    0.8654,
+    0.8846,
+    0.8846,
+    0.9038,
+    0.9038,
+    0.9231,
+    0.9231,
+    0.9615,
+    0.9615,
+    0.9808,
+    0.9808,
+    1.0,
+    1.0
+   ]
+  },
+  "importancias": [
+   {
+    "variable": "recencia_dias",
+    "etiqueta": "Días desde la última visita",
+    "importancia": 0.0209,
+    "desv": 0.0096
+   },
+   {
+    "variable": "visitas_90d",
+    "etiqueta": "Visitas en últimos 90 días",
+    "importancia": 0.0175,
+    "desv": 0.0094
+   },
+   {
+    "variable": "frecuencia_mensual",
+    "etiqueta": "Visitas por mes",
+    "importancia": 0.0148,
+    "desv": 0.0065
+   },
+   {
+    "variable": "atraso_relativo",
+    "etiqueta": "Atraso vs. su ritmo habitual",
+    "importancia": 0.0119,
+    "desv": 0.0036
+   },
+   {
+    "variable": "intervalo_prom",
+    "etiqueta": "Intervalo medio entre visitas (días)",
+    "importancia": 0.0043,
+    "desv": 0.0023
+   },
+   {
+    "variable": "intervalo_std",
+    "etiqueta": "Variabilidad del intervalo",
+    "importancia": 0.0038,
+    "desv": 0.0025
+   },
+   {
+    "variable": "monto_total",
+    "etiqueta": "Gasto total ($)",
+    "importancia": 0.003,
+    "desv": 0.0067
+   },
+   {
+    "variable": "antiguedad_dias",
+    "etiqueta": "Antigüedad del cliente (días)",
+    "importancia": 0.0014,
+    "desv": 0.0014
+   },
+   {
+    "variable": "n_visitas",
+    "etiqueta": "Número de visitas",
+    "importancia": 0.0013,
+    "desv": 0.0044
+   },
+   {
+    "variable": "sin_intervalo",
+    "etiqueta": "Sin historial de intervalo",
+    "importancia": 0.0012,
+    "desv": 0.0021
+   }
+  ]
+ },
+ "reglas": {
+  "n_canastas": 464,
+  "min_support": 0.08,
+  "min_confianza": 0.4,
+  "itemsets": 31,
+  "reglas": [
+   {
+    "si": [
+     "Afeitado clásico"
+    ],
+    "entonces": [
+     "Arreglo de barba"
+    ],
+    "soporte": 0.095,
+    "confianza": 0.454,
+    "lift": 1.949
+   },
+   {
+    "si": [
+     "Arreglo de barba"
+    ],
+    "entonces": [
+     "Afeitado clásico"
+    ],
+    "soporte": 0.095,
+    "confianza": 0.407,
+    "lift": 1.949
+   },
+   {
+    "si": [
+     "Degradado (fade)"
+    ],
+    "entonces": [
+     "Taper fade"
+    ],
+    "soporte": 0.125,
+    "confianza": 0.475,
+    "lift": 1.765
+   },
+   {
+    "si": [
+     "Taper fade"
+    ],
+    "entonces": [
+     "Degradado (fade)"
+    ],
+    "soporte": 0.125,
+    "confianza": 0.464,
+    "lift": 1.765
+   },
+   {
+    "si": [
+     "Corte con diseño"
+    ],
+    "entonces": [
+     "Degradado (fade)"
+    ],
+    "soporte": 0.119,
+    "confianza": 0.458,
+    "lift": 1.743
+   },
+   {
+    "si": [
+     "Degradado (fade)"
+    ],
+    "entonces": [
+     "Corte con diseño"
+    ],
+    "soporte": 0.119,
+    "confianza": 0.451,
+    "lift": 1.743
+   },
+   {
+    "si": [
+     "Taper fade"
+    ],
+    "entonces": [
+     "Corte con diseño"
+    ],
+    "soporte": 0.112,
+    "confianza": 0.416,
+    "lift": 1.609
+   },
+   {
+    "si": [
+     "Corte con diseño"
+    ],
+    "entonces": [
+     "Taper fade"
+    ],
+    "soporte": 0.112,
+    "confianza": 0.433,
+    "lift": 1.609
+   },
+   {
+    "si": [
+     "Degradado (fade)"
+    ],
+    "entonces": [
+     "Corte + lavado"
+    ],
+    "soporte": 0.131,
+    "confianza": 0.5,
+    "lift": 1.478
+   },
+   {
+    "si": [
+     "Pigmentación de barba"
+    ],
+    "entonces": [
+     "Corte + barba"
+    ],
+    "soporte": 0.084,
+    "confianza": 0.429,
+    "lift": 1.431
+   },
+   {
+    "si": [
+     "Combo premium"
+    ],
+    "entonces": [
+     "Corte + barba"
+    ],
+    "soporte": 0.082,
+    "confianza": 0.422,
+    "lift": 1.409
+   },
+   {
+    "si": [
+     "Afeitado clásico"
+    ],
+    "entonces": [
+     "Corte + barba"
+    ],
+    "soporte": 0.086,
+    "confianza": 0.412,
+    "lift": 1.377
+   },
+   {
+    "si": [
+     "Afeitado clásico"
+    ],
+    "entonces": [
+     "Corte clásico"
+    ],
+    "soporte": 0.099,
+    "confianza": 0.474,
+    "lift": 1.367
+   },
+   {
+    "si": [
+     "Corte con diseño"
+    ],
+    "entonces": [
+     "Corte + lavado"
+    ],
+    "soporte": 0.119,
+    "confianza": 0.458,
+    "lift": 1.355
+   },
+   {
+    "si": [
+     "Corte infantil"
+    ],
+    "entonces": [
+     "Corte clásico"
+    ],
+    "soporte": 0.086,
+    "confianza": 0.43,
+    "lift": 1.24
+   }
+  ]
+ },
+ "tendencias": {
+  "mensual": [
+   {
+    "mes": "2025-01",
+    "visitas": 62,
+    "ingresos": 404.5
+   },
+   {
+    "mes": "2025-02",
+    "visitas": 95,
+    "ingresos": 575.0
+   },
+   {
+    "mes": "2025-03",
+    "visitas": 112,
+    "ingresos": 685.0
+   },
+   {
+    "mes": "2025-04",
+    "visitas": 145,
+    "ingresos": 924.5
+   },
+   {
+    "mes": "2025-05",
+    "visitas": 164,
+    "ingresos": 1022.5
+   },
+   {
+    "mes": "2025-06",
+    "visitas": 176,
+    "ingresos": 1076.5
+   },
+   {
+    "mes": "2025-07",
+    "visitas": 200,
+    "ingresos": 1231.0
+   },
+   {
+    "mes": "2025-08",
+    "visitas": 252,
+    "ingresos": 1583.5
+   },
+   {
+    "mes": "2025-09",
+    "visitas": 264,
+    "ingresos": 1670.5
+   },
+   {
+    "mes": "2025-10",
+    "visitas": 291,
+    "ingresos": 1878.5
+   },
+   {
+    "mes": "2025-11",
+    "visitas": 293,
+    "ingresos": 1788.5
+   },
+   {
+    "mes": "2025-12",
+    "visitas": 311,
+    "ingresos": 1941.0
+   },
+   {
+    "mes": "2026-01",
+    "visitas": 383,
+    "ingresos": 2435.5
+   },
+   {
+    "mes": "2026-02",
+    "visitas": 346,
+    "ingresos": 2222.5
+   },
+   {
+    "mes": "2026-03",
+    "visitas": 362,
+    "ingresos": 2259.5
+   },
+   {
+    "mes": "2026-04",
+    "visitas": 382,
+    "ingresos": 2422.5
+   },
+   {
+    "mes": "2026-05",
+    "visitas": 395,
+    "ingresos": 2457.5
+   },
+   {
+    "mes": "2026-06",
+    "visitas": 410,
+    "ingresos": 2562.5
+   },
+   {
+    "mes": "2026-07",
+    "visitas": 432,
+    "ingresos": 2738.0
+   },
+   {
+    "mes": "2026-08",
+    "visitas": 464,
+    "ingresos": 2935.5
+   },
+   {
+    "mes": "2026-09",
+    "visitas": 437,
+    "ingresos": 2751.0
+   },
+   {
+    "mes": "2026-10",
+    "visitas": 458,
+    "ingresos": 2836.0
+   },
+   {
+    "mes": "2026-11",
+    "visitas": 434,
+    "ingresos": 2733.0
+   },
+   {
+    "mes": "2026-12",
+    "visitas": 141,
+    "ingresos": 918.0
+   }
+  ],
+  "dia_semana": [
+   {
+    "dia": "Lun",
+    "visitas": 1696
+   },
+   {
+    "dia": "Mar",
+    "visitas": 697
+   },
+   {
+    "dia": "Mié",
+    "visitas": 722
+   },
+   {
+    "dia": "Jue",
+    "visitas": 685
+   },
+   {
+    "dia": "Vie",
+    "visitas": 2228
+   },
+   {
+    "dia": "Sáb",
+    "visitas": 981
+   },
+   {
+    "dia": "Dom",
+    "visitas": 0
+   }
+  ],
+  "servicios": [
+   {
+    "servicio": "Corte + lavado",
+    "visitas": 915,
+    "ingresos": 6405.0
+   },
+   {
+    "servicio": "Corte clásico",
+    "visitas": 876,
+    "ingresos": 4380.0
+   },
+   {
+    "servicio": "Corte con diseño",
+    "visitas": 684,
+    "ingresos": 5472.0
+   },
+   {
+    "servicio": "Corte + barba",
+    "visitas": 674,
+    "ingresos": 5729.0
+   },
+   {
+    "servicio": "Taper fade",
+    "visitas": 619,
+    "ingresos": 4023.5
+   },
+   {
+    "servicio": "Lavado de cabello",
+    "visitas": 617,
+    "ingresos": 1851.0
+   },
+   {
+    "servicio": "Degradado (fade)",
+    "visitas": 549,
+    "ingresos": 3294.0
+   },
+   {
+    "servicio": "Arreglo de barba",
+    "visitas": 478,
+    "ingresos": 1912.0
+   },
+   {
+    "servicio": "Afeitado clásico",
+    "visitas": 477,
+    "ingresos": 2385.0
+   },
+   {
+    "servicio": "Pigmentación de barba",
+    "visitas": 412,
+    "ingresos": 3090.0
+   },
+   {
+    "servicio": "Corte infantil",
+    "visitas": 398,
+    "ingresos": 1791.0
+   },
+   {
+    "servicio": "Combo premium",
+    "visitas": 310,
+    "ingresos": 3720.0
+   }
+  ],
+  "barberos": [
+   {
+    "barbero": "Carlos Andrade",
+    "visitas": 2681,
+    "ingresos": 16757.0
+   },
+   {
+    "barbero": "Miguel Vera",
+    "visitas": 1990,
+    "ingresos": 12400.5
+   },
+   {
+    "barbero": "Javier Mendoza",
+    "visitas": 1360,
+    "ingresos": 8689.5
+   },
+   {
+    "barbero": "Andrés Zambrano",
+    "visitas": 978,
+    "ingresos": 6205.5
+   }
+  ]
+ }
+}

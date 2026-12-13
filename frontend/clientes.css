@@ -1,0 +1,119 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #171717;
+    color: white;
+}
+
+header {
+    background: #090909;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #b99a55;
+}
+
+header h1 {
+    color: #d5b66a;
+    font-size: 23px;
+}
+
+header a {
+    color: #d5b66a;
+    text-decoration: none;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+h2, h3 {
+    color: #d5b66a;
+}
+
+.formulario, .listado {
+    background: #242424;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #444;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+label {
+    color: #ddd;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #111;
+    color: white;
+}
+
+button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #b99a55;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e0c47e;
+}
+
+#btnCancelar {
+    background: #777;
+    color: white;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+}
+
+th {
+    color: #d5b66a;
+}
+
+.accion {
+    margin: 3px;
+    padding: 8px 10px;
+}
+
+.eliminar {
+    background: #a83d3d;
+    color: white;
+}
+
+#contador {
+    color: #d5b66a;
+}

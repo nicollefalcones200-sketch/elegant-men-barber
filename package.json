@@ -1,0 +1,17 @@
+{
+  "name": "elegant-men-barber",
+  "version": "2.0.0",
+  "description": "Sistema transaccional + minería de datos (K-Means, clasificación de abandono, reglas de asociación) para una barbería",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.9.7"
+  }
+}

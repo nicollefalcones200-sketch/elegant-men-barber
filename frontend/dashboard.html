@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Men BARBER - Dashboard analítico</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <header>
+        <h1>ELEGANT MEN BARBER</h1>
+        <a href="menu.html">Volver al menú</a>
+    </header>
+
+    <main>
+
+        <h2>Dashboard analítico - Minería de datos</h2>
+
+        <!-- ===== Indicadores generales (datos transaccionales en vivo) ===== -->
+        <section class="estadisticas">
+            <div class="tarjeta"><h3>Clientes activos</h3><p id="totalClientes">0</p></div>
+            <div class="tarjeta"><h3>Servicios</h3><p id="totalServicios">0</p></div>
+            <div class="tarjeta"><h3>Atenciones</h3><p id="totalAtenciones">0</p></div>
+            <div class="tarjeta"><h3>Ingresos de hoy</h3><p id="totalIngresos">$0.00</p></div>
+        </section>
+
+        <!-- ===== Estado de los modelos ===== -->
+        <section class="estado-modelos">
+            <div id="estadoModelos">Cargando modelos de minería de datos…</div>
+            <div class="acciones">
+                <button id="btnActualizar" type="button">Actualizar</button>
+                <button id="btnReentrenar" type="button" class="secundario">Reentrenar modelos</button>
+            </div>
+        </section>
+        <p id="mensajeError" class="error" hidden></p>
+
+        <!-- ===== KPIs de minería ===== -->
+        <section class="estadisticas kpi-ml" id="kpiMl" hidden>
+            <div class="tarjeta"><h3>Clientes en riesgo alto</h3><p id="kpiRiesgo">–</p><small id="kpiRiesgoSub"></small></div>
+            <div class="tarjeta"><h3>Ingresos en riesgo (gasto histórico)</h3><p id="kpiDinero">–</p><small>de clientes con riesgo alto</small></div>
+            <div class="tarjeta"><h3>ROC-AUC del clasificador</h3><p id="kpiAuc">–</p><small id="kpiAucSub"></small></div>
+            <div class="tarjeta"><h3>Silueta de K-Means</h3><p id="kpiSil">–</p><small id="kpiSilSub"></small></div>
+        </section>
+
+        <!-- ===== Pestañas ===== -->
+        <nav class="pestanas" id="pestanas" hidden>
+            <button type="button" data-tab="tab-resumen" class="activa">Resumen y tendencias</button>
+            <button type="button" data-tab="tab-segmentos">Segmentación (K-Means)</button>
+            <button type="button" data-tab="tab-abandono">Predicción de abandono</button>
+            <button type="button" data-tab="tab-reglas">Reglas de asociación</button>
+            <button type="button" data-tab="tab-etl">Preparación de datos</button>
+        </nav>
+
+        <!-- ===== Resumen ===== -->
+        <section id="tab-resumen" class="panel" hidden>
+            <div class="resumen"><h3>Resumen de la barbería</h3><p id="resumenGeneral"></p></div>
+            <div class="rejilla dos">
+                <div class="caja"><h3>Visitas e ingresos por mes</h3><div class="lienzo"><canvas id="gMensual"></canvas></div></div>
+                <div class="caja"><h3>Servicios más solicitados</h3><div class="lienzo"><canvas id="gServicios"></canvas></div></div>
+                <div class="caja"><h3>Visitas por día de la semana</h3><div class="lienzo"><canvas id="gDias"></canvas></div></div>
+                <div class="caja"><h3>Atenciones por barbero</h3><div class="lienzo"><canvas id="gBarberos"></canvas></div></div>
+            </div>
+            <section class="ultimas-atenciones">
+                <h3>Últimas cinco atenciones registradas</h3>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead><tr><th>Cliente</th><th>Servicio</th><th>Precio</th><th>Fecha</th><th>Barbero</th></tr></thead>
+                        <tbody id="tablaUltimasAtenciones"><tr><td colspan="5">Cargando atenciones...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <!-- ===== Segmentación ===== -->
+        <section id="tab-segmentos" class="panel" hidden>
+            <p class="explica">
+                <b>Qué hace:</b> K-Means agrupa a los clientes según <i>recencia, frecuencia, gasto e intervalo entre visitas</i> (análisis RFM).
+                <b>Cómo leerlo:</b> cada punto es un cliente proyectado en 2 dimensiones (PCA); los colores son segmentos con una acción comercial distinta.
+                Haz clic en la leyenda para ocultar/mostrar un segmento.
+            </p>
+            <div class="rejilla dos">
+                <div class="caja"><h3>Mapa de clientes (PCA)</h3><div class="lienzo alto"><canvas id="gPca"></canvas></div><small id="notaPca"></small></div>
+                <div class="caja"><h3>Tamaño de cada segmento</h3><div class="lienzo alto"><canvas id="gSegDona"></canvas></div></div>
+                <div class="caja"><h3>Selección de K: silueta por número de grupos</h3><div class="lienzo"><canvas id="gSilueta"></canvas></div><small id="notaK"></small></div>
+                <div class="caja"><h3>Método del codo (inercia)</h3><div class="lienzo"><canvas id="gCodo"></canvas></div></div>
+            </div>
+            <div class="caja">
+                <h3>Perfil y acción recomendada por segmento</h3>
+                <div class="tabla-contenedor"><table>
+                    <thead><tr><th>Segmento</th><th>Clientes</th><th>% ingresos</th><th>Días sin venir</th><th>Visitas</th><th>Gasto prom.</th><th>Intervalo (días)</th><th>Silueta</th><th>Acción</th></tr></thead>
+                    <tbody id="tablaSegmentos"></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <!-- ===== Abandono ===== -->
+        <section id="tab-abandono" class="panel" hidden>
+            <p class="explica" id="defAbandono"></p>
+            <div class="estadisticas metricas" id="metricasAb"></div>
+            <div class="rejilla dos">
+                <div class="caja"><h3>Matriz de confusión (conjunto de prueba)</h3><div id="matrizConf" class="matriz"></div></div>
+                <div class="caja"><h3>Curva ROC</h3><div class="lienzo"><canvas id="gRoc"></canvas></div></div>
+                <div class="caja"><h3>Variables que más influyen (importancia por permutación, Δ AUC)</h3><div class="lienzo"><canvas id="gImp"></canvas></div></div>
+                <div class="caja"><h3>Comparación de modelos (GridSearchCV, 5 folds)</h3>
+                    <div class="tabla-contenedor"><table>
+                        <thead><tr><th>Modelo</th><th>Hiperparámetros</th><th>AUC CV</th><th>F1 CV</th><th>AUC test</th></tr></thead>
+                        <tbody id="tablaModelos"></tbody>
+                    </table></div>
+                    <small id="notaModelo"></small>
+                </div>
+            </div>
+
+            <div class="caja">
+                <h3>Alertas tempranas: clientes con riesgo de no volver</h3>
+                <div class="filtros">
+                    <label>Umbral de riesgo: <b id="valUmbral">70%</b>
+                        <input type="range" id="umbral" min="10" max="95" value="70" step="5"></label>
+                    <label>Segmento
+                        <select id="filtroSeg"><option value="">Todos</option></select></label>
+                    <label>Buscar cliente
+                        <input type="search" id="filtroTexto" placeholder="Nombre o teléfono"></label>
+                    <label class="chk"><input type="checkbox" id="ocultarPerdidos" checked> Ocultar ya perdidos (&gt; 150 días)</label>
+                </div>
+                <p id="conteoRiesgo" class="explica"></p>
+                <div class="tabla-contenedor"><table>
+                    <thead><tr><th>Cliente</th><th>Teléfono</th><th>Riesgo</th><th>Días sin venir</th><th>Visitas</th><th>Segmento</th><th>Próxima visita estimada</th><th>Servicio favorito</th></tr></thead>
+                    <tbody id="tablaRiesgo"></tbody>
+                </table></div>
+                <button type="button" id="btnMas" class="secundario" hidden>Mostrar más</button>
+            </div>
+        </section>
+
+        <!-- ===== Reglas ===== -->
+        <section id="tab-reglas" class="panel" hidden>
+            <p class="explica" id="defReglas"></p>
+            <div class="rejilla dos">
+                <div class="caja"><h3>Reglas ordenadas por Lift</h3><div class="lienzo alto"><canvas id="gReglas"></canvas></div></div>
+                <div class="caja"><h3>Detalle de reglas (Apriori)</h3>
+                    <div class="tabla-contenedor"><table>
+                        <thead><tr><th>Si el cliente usa…</th><th>…también usa</th><th>Soporte</th><th>Confianza</th><th>Lift</th></tr></thead>
+                        <tbody id="tablaReglas"></tbody>
+                    </table></div>
+                    <small>Lift &gt; 1: los servicios se piden juntos más de lo esperado por azar. Útil para armar combos y ventas cruzadas.</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ETL ===== -->
+        <section id="tab-etl" class="panel" hidden>
+            <div class="caja"><h3>Pipeline de limpieza y transformación</h3><ol id="pasosEtl" class="pasos"></ol></div>
+            <div class="caja"><h3>Calidad de las variables (por cliente)</h3>
+                <div class="tabla-contenedor"><table>
+                    <thead><tr><th>Variable</th><th>Nulos</th><th>Outliers (IQR 1.5×)</th><th>Extremos (IQR 3×)</th><th>Media</th><th>Mediana</th><th>Mín</th><th>Máx</th><th>Tratamiento</th></tr></thead>
+                    <tbody id="tablaEtl"></tbody>
+                </table></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="vendor/chart.umd.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

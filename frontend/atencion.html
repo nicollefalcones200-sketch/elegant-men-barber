@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar atención - Elegant Men BARBER</title>
+    <link rel="stylesheet" href="atencion.css">
+</head>
+<body>
+
+<header>
+    <h1>ELEGANT MEN BARBER</h1>
+    <a href="menu.html">Volver al menú</a>
+</header>
+
+<main>
+    <h2>Registrar atención</h2>
+    <p>Registra los servicios realizados a tus clientes.</p>
+
+    <section class="contenedor">
+
+        <form id="formAtencion">
+
+            <label>Cliente:</label>
+            <select id="cliente" required>
+                <option value="">Seleccionar cliente</option>
+            </select>
+
+            <label>Servicio:</label>
+            <select id="servicio" required>
+                <option value="">Seleccionar servicio</option>
+            </select>
+
+            <label>Precio:</label>
+            <input type="text" id="precio" readonly>
+
+            <label>Fecha:</label>
+            <input type="date" id="fecha" required>
+
+            <label>Barbero:</label>
+            <input type="text" id="barbero" placeholder="Nombre del barbero" required>
+
+            <label>Observaciones:</label>
+            <textarea id="observaciones"
+                placeholder="Detalles adicionales"></textarea>
+
+            <button type="submit">Guardar atención</button>
+
+        </form>
+
+    </section>
+
+    <section class="contenedor">
+        <h2>Atenciones registradas</h2>
+
+        <input type="search" id="buscar"
+            placeholder="Buscar por cliente...">
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Servicio</th>
+                        <th>Precio</th>
+                        <th>Fecha</th>
+                        <th>Barbero</th>
+                        <th>Observaciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaAtenciones"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="atencion.js"></script>
+ <script src="validar-front.js"></script>
+
+</body>
+</html>

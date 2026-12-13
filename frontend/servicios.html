@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Elegant Men Barber</title>
+    <link rel="stylesheet" href="servicios.css">
+</head>
+<body>
+    <header>
+        <h1>ELEGANT MEN BARBER</h1>
+        <p>Gestión de servicios</p>
+    </header>
+
+    <main>
+        <a href="menu.html" class="volver">← Volver al menú</a>
+
+        <section class="contenedor">
+            <h2>Registrar servicio</h2>
+
+            <form id="formularioServicio">
+                <input type="hidden" id="servicioId">
+
+                <label for="nombre">Nombre del servicio</label>
+                <input type="text" id="nombre" placeholder="Ej. Corte clásico" required>
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" placeholder="Describe el servicio"></textarea>
+
+                <label for="precio">Precio ($)</label>
+                <input type="number" id="precio" min="0" step="0.01" placeholder="Ej. 5.00" required>
+
+                <button type="submit" id="botonGuardar">Guardar servicio</button>
+                <button type="button" id="botonCancelar" class="cancelar" hidden>
+                    Cancelar edición
+                </button>
+            </form>
+        </section>
+
+        <section class="contenedor">
+            <h2>Servicios registrados</h2>
+
+            <input type="search" id="buscar" placeholder="Buscar servicio...">
+
+            <p id="totalServicios">Total de servicios: 0</p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Servicio</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaServicios"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="servicios.js"></script>
+     <script src="validar-front.js"></script> 
+</body>
+</html>

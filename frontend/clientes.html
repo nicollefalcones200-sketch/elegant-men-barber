@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Elegant Men BARBER</title>
+    <link rel="stylesheet" href="clientes.css">
+</head>
+<body>
+
+    <header>
+        <h1>Elegant Men BARBER</h1>
+        <a href="menu.html">Volver al menú</a>
+    </header>
+
+    <main>
+        <h2>Gestión de clientes</h2>
+        <p>Registra y administra los clientes de la barbería.</p>
+
+        <section class="formulario">
+            <h3 id="tituloFormulario">Registrar nuevo cliente</h3>
+
+            <form id="formCliente">
+                <input type="hidden" id="idCliente">
+
+                <label>Nombre:</label>
+                <input type="text" id="nombre" required>
+
+                <label>Apellido:</label>
+                <input type="text" id="apellido" required>
+
+                <label>Teléfono:</label>
+                <input type="tel" id="telefono" required>
+
+                <label>Correo electrónico (opcional):</label>
+                <input type="email" id="correo">
+
+                <button type="submit" id="btnGuardar">
+                    Registrar cliente
+                </button>
+                <button type="button" id="btnCancelar" hidden>
+                    Cancelar edición
+                </button>
+            </form>
+        </section>
+
+        <section class="listado">
+            <h3>Clientes registrados</h3>
+
+            <input
+                type="search"
+                id="buscar"
+                placeholder="Buscar por nombre, apellido o teléfono..."
+            >
+
+            <p id="contador">Clientes registrados: 0</p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaClientes"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="clientes.js"></script>
+     ->  <script src="validar-front.js"></script>
+</body>
+</html>

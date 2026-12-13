@@ -1,0 +1,121 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #080808;
+    color: #d4af37;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 2px solid #d4af37;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.volver {
+    display: inline-block;
+    color: #d4af37;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.contenedor {
+    background: #202020;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border: 1px solid #444;
+}
+
+h2 {
+    color: #d4af37;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, textarea {
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #666;
+    background: #333;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    background: #d4af37;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f0cf58;
+}
+
+.cancelar {
+    background: #777;
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #555;
+    text-align: left;
+}
+
+th {
+    color: #d4af37;
+}
+
+.accion {
+    margin: 3px;
+    padding: 8px;
+}
+
+.eliminar {
+    background: #a83232;
+    color: white;
+}

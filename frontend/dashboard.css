@@ -1,0 +1,125 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #f2f2f2;
+}
+
+header {
+    background: #1c1c1c;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #c9a227;
+}
+header h1 { color: #c9a227; margin: 0; }
+header a { color: #c9a227; text-decoration: none; font-weight: bold; }
+
+main { width: 94%; max-width: 1280px; margin: 30px auto 60px; }
+
+h2, h3 { color: #c9a227; }
+h3 { margin: 0 0 12px; font-size: 17px; }
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.tarjeta {
+    background: #1c1c1c;
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+}
+.tarjeta h3 { font-size: 15px; margin-bottom: 6px; }
+.tarjeta p { font-size: 28px; font-weight: bold; color: #fff; margin: 6px 0; }
+.tarjeta small { color: #aaa; display: block; font-size: 12px; }
+.kpi-ml .tarjeta { border-color: #3fb8af; }
+.kpi-ml .tarjeta h3 { color: #3fb8af; }
+.metricas .tarjeta { border-color: #444; padding: 12px; }
+.metricas .tarjeta h3 { font-size: 13px; color: #bbb; }
+.metricas .tarjeta p { font-size: 24px; color: #c9a227; }
+
+.estado-modelos {
+    margin-top: 22px;
+    background: #1c1c1c;
+    border-left: 4px solid #3fb8af;
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.error { background: #3a1a1a; border: 1px solid #e0675a; color: #ffb3a8; padding: 12px 16px; border-radius: 8px; }
+
+button {
+    padding: 10px 18px;
+    background: #c9a227;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background: #e4bd45; }
+button:disabled { opacity: .5; cursor: wait; }
+button.secundario { background: transparent; color: #c9a227; border: 1px solid #c9a227; }
+button.secundario:hover { background: #2a2410; }
+
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; border-bottom: 1px solid #333; }
+.pestanas button {
+    background: #1c1c1c; color: #ccc; border-radius: 6px 6px 0 0; border: 1px solid #333; border-bottom: none;
+}
+.pestanas button.activa { background: #c9a227; color: #000; }
+
+.panel { margin-top: 20px; }
+.resumen, .caja {
+    background: #1c1c1c;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+    border: 1px solid #2c2c2c;
+}
+.rejilla { display: grid; gap: 18px; }
+.rejilla.dos { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.rejilla .caja { margin-bottom: 0; }
+.lienzo { position: relative; height: 280px; }
+.lienzo.alto { height: 360px; }
+.caja small { color: #999; display: block; margin-top: 8px; }
+.explica { color: #ccc; line-height: 1.55; margin: 10px 0 16px; }
+
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #2c2c2c; text-align: left; vertical-align: top; }
+th { color: #c9a227; white-space: nowrap; }
+tr:hover td { background: #222; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; margin-bottom: 10px; font-size: 13px; color: #ccc; }
+.filtros label { display: flex; flex-direction: column; gap: 4px; }
+.filtros label.chk { flex-direction: row; align-items: center; gap: 6px; }
+.filtros input[type=search], .filtros select {
+    background: #111; color: #fff; border: 1px solid #444; border-radius: 5px; padding: 7px;
+}
+.filtros input[type=range] { accent-color: #c9a227; width: 200px; }
+
+.barra { display: inline-block; height: 8px; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; color: #000; font-weight: bold; }
+
+.matriz { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 6px; max-width: 460px; margin: 10px auto; text-align: center; font-size: 13px; }
+.matriz .celda { padding: 22px 8px; border-radius: 8px; font-size: 26px; font-weight: bold; color: #000; }
+.matriz .celda small { display: block; font-size: 11px; font-weight: normal; margin-top: 4px; color: #222; }
+.matriz .cab { color: #aaa; align-self: center; }
+
+.pasos { line-height: 1.7; color: #ddd; padding-left: 20px; }
+
+@media (max-width: 560px) { .rejilla.dos { grid-template-columns: 1fr; } }

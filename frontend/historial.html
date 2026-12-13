@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Men BARBER - Historial</title>
+    <link rel="stylesheet" href="historial.css">
+</head>
+<body>
+
+    <header>
+        <h1>ELEGANT MEN BARBER</h1>
+        <a href="menu.html">Volver al menú</a>
+    </header>
+
+    <main>
+        <h2>Historial del cliente</h2>
+
+        <section class="busqueda">
+            <label for="buscarCliente">Seleccionar cliente:</label>
+            <select id="buscarCliente">
+                <option value="">Seleccione un cliente</option>
+            </select>
+
+            <button id="btnBuscar">Consultar historial</button>
+        </section>
+
+        <section class="informacion">
+            <h3>Información del historial</h3>
+            <p id="nombreCliente">Seleccione un cliente para consultar.</p>
+        </section>
+
+        <section>
+            <h3>Atenciones realizadas</h3>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Servicio</th>
+                            <th>Barbero</th>
+                            <th>Precio</th>
+                            <th>Observaciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaHistorial"></tbody>
+                </table>
+            </div>
+
+            <p id="mensaje"></p>
+        </section>
+    </main>
+
+    <script src="historial.js"></script>
+</body>
+</html>
